@@ -5,14 +5,14 @@ from django.contrib.auth import get_user_model
 
 class Plant(models.Model):
     common_name = models.CharField(max_length=100)
-    scientific_name = models.CharField(max_length=100, null=True)
-    description = models.TextField(null=True)
-    image = models.URLField(null=True)
-    watering = models.CharField(max_length=100, null=True)
-    sunlight = models.CharField(max_length=100, null=True)
-    care_level = models.CharField(max_length=50, null=True)
-    plant_type = models.CharField(max_length=50, null=True)
-    origin = models.CharField(max_length=100, null=True)
+    scientific_name = models.TextField(null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    image = models.URLField(max_length=1000, null=True, blank=True)
+    watering = models.CharField(max_length=100, null=True, blank=True)
+    sunlight = models.TextField(null=True, blank=True)
+    care_level = models.CharField(max_length=100, null=True, blank=True)
+    plant_type = models.CharField(max_length=100, null=True, blank=True)
+    origin = models.TextField(null=True, blank=True)
     api_id = models.IntegerField(null=True, unique=True)
 
     def __str__(self):
