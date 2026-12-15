@@ -14,6 +14,7 @@ class Plant(models.Model):
     plant_type = models.CharField(max_length=100, null=True, blank=True)
     origin = models.TextField(null=True, blank=True)
     api_id = models.IntegerField(null=True, unique=True)
+    category = models.CharField(max_length=100, null=True, blank=True, default='Outdoor')
 
     def __str__(self):
         return self.common_name
