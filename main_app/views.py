@@ -3,6 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 
+from main_app.models import Plant
+
 
 def home(request):
     return render(request, 'home.html')
@@ -27,3 +29,7 @@ def signup(request):
 @login_required
 def dashboard(request):
     return render(request, 'dashboard.html')
+
+def plant_list(request):
+    plants = Plant.objects.all()
+    return render(request, 'plants.html', {'plants': plants})
