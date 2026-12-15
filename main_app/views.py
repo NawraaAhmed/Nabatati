@@ -33,3 +33,7 @@ def dashboard(request):
 def plant_list(request):
     plants = Plant.objects.all()
     return render(request, 'plants.html', {'plants': plants})
+
+def plant_detail(request, plant_id):
+    plant = Plant.objects.get(id=plant_id)
+    return render(request, 'plant_detail.html', {'plant': plant})
