@@ -1,26 +1,19 @@
-<!doctype html>
-<html>
-  <head>
-    <title>Nabatati - Plants</title>
-  </head>
-  <body>
-    <h1>Discover Plants 🌱</h1>
+{% extends 'base.html' %} {% block content %}
+<h1>Discover Plants 🌱</h1>
 
-    {% for plant in plants %}
-    <div>
-      <h2>{{ plant.common_name }}</h2>
+{% for plant in plants %}
+<div>
+  <h2>{{ plant.common_name }}</h2>
 
-      <img src="{{ plant.image }}" alt="{{ plant.common_name }}" width="200" />
+  <img src="{{ plant.image }}" alt="{{ plant.common_name }}" width="200" />
 
-      <p>{{ plant.scientific_name }}</p>
-      <p>{{ plant.description }}</p>
-      <p>Watering: {{ plant.watering }}</p>
-      <p>Sunlight: {{ plant.sunlight }}</p>
-      <p>Care Level: {{ plant.care_level }}</p>
-    </div>
-    <hr />
-    {% empty %}
-    <p>No plants available.</p>
-    {% endfor %}
-  </body>
-</html>
+  <p>{{ plant.scientific_name }}</p>
+  <p>{{ plant.description }}</p>
+  <p>Watering: {{ plant.watering }}</p>
+  <p>Sunlight: {{ plant.sunlight }}</p>
+  <p>Care Level: {{ plant.care_level }}</p>
+</div>
+<hr />
+{% empty %}
+<p>No plants available.</p>
+{% endfor %} {% endblock content%}
