@@ -5,9 +5,9 @@ from main_app.models import Plant, UserPlant, CareLog
 # Register your models here.
 
 class PlantAdmin(admin.ModelAdmin):
-    list_display = ('common_name', 'scientific_name', 'care_level', 'plant_type')
+    list_display = ('common_name', 'scientific_name', 'category', 'care_level')
     search_fields = ('common_name', 'scientific_name')
-    list_filter = ('care_level', 'plant_type')
+    list_filter = ('category', 'care_level')
 
 
 class UserPlantAdmin(admin.ModelAdmin):

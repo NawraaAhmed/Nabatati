@@ -1,20 +1,33 @@
+from datetime import date
 from django.db import models
 from django.contrib.auth import get_user_model
 
 # Create your models here.
 
 class Plant(models.Model):
+
+    CATEGORY_CHOICES = [
+        ('Indoor', 'Indoor'),
+        ('Outdoor', 'Outdoor'),
+        ('Flowers', 'Flowers'),
+        ('Succulents', 'Succulents')
+    ]
+
+    CARE_LEVEL_CHOICES = [
+        ('Easy', 'Easy'),
+        ('Medium', 'Medium'),
+        ('Hard', 'Hard')
+    ]
+
     common_name = models.CharField(max_length=100)
-    scientific_name = models.TextField(null=True, blank=True)
+    scientific_name = models.CharField(max_length=150, unique=True)
     description = models.TextField(null=True, blank=True)
-    image = models.URLField(max_length=1000, null=True, blank=True)
+    image = models.ImageField(upload_to='plants/', null=True, blank=True)
     watering = models.CharField(max_length=100, null=True, blank=True)
     sunlight = models.TextField(null=True, blank=True)
-    care_level = models.CharField(max_length=100, null=True, blank=True)
-    plant_type = models.CharField(max_length=100, null=True, blank=True)
+    care_level = models.CharField(max_length=30, choices=CARE_LEVEL_CHOICES, null=True, blank=True)
     origin = models.TextField(null=True, blank=True)
-    api_id = models.IntegerField(null=True, unique=True)
-    category = models.CharField(max_length=100, null=True, blank=True, default='Outdoor')
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES)
 
     def __str__(self):
         return self.common_name
@@ -44,18 +57,20 @@ class UserPlant(models.Model):
         related_name='user_plants'
     )
 
-    nickname = models.CharField(max_length=100, null=True)
+    nickname = models.CharField(max_length=100, null=True, blank=True)
     date_added = models.DateField(auto_now_add=True)
-    location = models.CharField(max_length=100, null=True)
+    location = models.CharField(max_length=100, null=True, blank=True)
     health_status = models.CharField(
         max_length=30,
         choices=HEALTH_CHOICES,
         default='Healthy'
     )
-    notes = models.TextField(null=True)
+    notes = models.TextField(null=True, blank=True)
 
     def __str__(self):
-        return f"{self.nickname} - {self.user.username}"
+        if self.nickname:
+            return f"{self.nickname} - {self.user.username}"
+        return f"{self.plant.common_name} - {self.user.username}"
 
     class Meta:
         db_table = 'user_plant'
@@ -72,8 +87,8 @@ class CareLog(models.Model):
     ]
 
     activity_type = models.CharField(max_length=30, choices=ACTIVITY_CHOICES)
-    activity_date = models.DateField()
-    notes = models.TextField(null=True)
+    activity_date = models.DateField(default=date.today)
+    notes = models.TextField(null=True, blank=True)
 
     user_plant = models.ForeignKey(
         UserPlant,
