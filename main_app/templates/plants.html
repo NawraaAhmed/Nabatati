@@ -3,17 +3,12 @@
 
 {% for plant in plants %}
 <div>
-  <h2>{{ plant.common_name }}</h2>
-
   {% if plant.image %}
   <img src="{{ plant.image.url }}" alt="{{ plant.common_name }}" width="200" />
   {% endif %}
 
-  <p>{{ plant.scientific_name }}</p>
-  <p>{{ plant.description }}</p>
-  <p>Watering: {{ plant.watering }}</p>
-  <p>Sunlight: {{ plant.sunlight }}</p>
-  <p>Care Level: {{ plant.care_level }}</p>
+  <h2>{{ plant.common_name }}</h2>
+  <a href="/plants/{{ plant.id }}/">See Details</a>
 </div>
 <hr />
 {% empty %}

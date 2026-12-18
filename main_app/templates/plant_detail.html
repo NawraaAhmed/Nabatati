@@ -1,0 +1,22 @@
+{% extends 'base.html' %} {% block content %}
+
+<h1>{{ plant.common_name }}</h1>
+<p><em>{{ plant.scientific_name }}</em></p>
+
+{% if plant.image %}
+<img src="{{ plant.image.url }}" alt="{{ plant.common_name }}" width="300" />
+{% endif %}
+
+<p>{{ plant.description }}</p>
+
+<h2>Plant Info</h2>
+<p>Category: {{ plant.category }}</p>
+<p>Origin: {{ plant.origin }}</p>
+
+<h2>Care</h2>
+<p>Care Level: {{ plant.care_level }}</p>
+<p>Watering: {{ plant.watering }}</p>
+<p>Sunlight: {{ plant.sunlight }}</p>
+
+<a href="/plants/">Back to Plants</a>
+{% endblock content %}
