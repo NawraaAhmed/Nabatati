@@ -5,7 +5,9 @@
 <div>
   <h2>{{ plant.common_name }}</h2>
 
-  <img src="{{ plant.image }}" alt="{{ plant.common_name }}" width="200" />
+  {% if plant.image %}
+  <img src="{{ plant.image.url }}" alt="{{ plant.common_name }}" width="200" />
+  {% endif %}
 
   <p>{{ plant.scientific_name }}</p>
   <p>{{ plant.description }}</p>
