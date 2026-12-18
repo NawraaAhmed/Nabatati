@@ -1,0 +1,222 @@
+[
+  {
+    "common_name": "Lucky Bamboo",
+    "scientific_name": "Dracaena sanderiana",
+    "category": "Indoor",
+    "origin": "Central Africa",
+    "watering": "Keep roots covered in water; change it every 1-2 weeks",
+    "sunlight": "Bright indirect light; direct sun burns the leaves",
+    "care_level": "Easy",
+    "description": "Not a true bamboo but a Dracaena, sold in Bahrain in water or pebbles, often as twisted or tiered stalks. Use filtered or rested tap water, since fluoride and chlorine turn leaf tips yellow. Keep it away from AC vents.",
+    "image": "plants/lucky-bamboo.jpg"
+  },
+  {
+    "common_name": "Moth Orchid",
+    "scientific_name": "Phalaenopsis",
+    "category": "Indoor",
+    "origin": "Southeast Asia",
+    "watering": "Average: when the bark mix is almost dry, roughly weekly",
+    "sunlight": "Bright indirect light, such as an east-facing window",
+    "care_level": "Medium",
+    "description": "The most common orchid in Bahraini florists. Grows in bark, not soil. Never let water sit in the crown. Indoor AC air is dry, so stand the pot on a tray of wet pebbles. A cooler period at night helps it rebloom.",
+    "image": "plants/moth-orchid.jpg"
+  },
+  {
+    "common_name": "Anthurium",
+    "scientific_name": "Anthurium andraeanum",
+    "category": "Indoor",
+    "origin": "Colombia and Ecuador",
+    "watering": "Average: when the top 2-3 cm of soil is dry",
+    "sunlight": "Bright indirect light",
+    "care_level": "Medium",
+    "description": "Known for glossy heart-shaped red, pink or white spathes that last for weeks. Likes humidity, so mist it or group it with other plants in air-conditioned rooms. Use a chunky, well-draining mix. Toxic to pets.",
+    "image": "plants/anthurium.jpg"
+  },
+  {
+    "common_name": "Chinese Evergreen",
+    "scientific_name": "Aglaonema commutatum",
+    "category": "Indoor",
+    "origin": "Philippines and Indonesia",
+    "watering": "Average: when the top half of the soil is dry",
+    "sunlight": "Low to bright indirect light; red varieties need more light",
+    "care_level": "Easy",
+    "description": "Patterned green, silver, pink or red leaves. One of the toughest indoor plants for offices and homes. Dislikes cold drafts, so keep it away from AC units. Toxic to pets.",
+    "image": "plants/chinese-evergreen.jpg"
+  },
+  {
+    "common_name": "Snake Plant",
+    "scientific_name": "Dracaena trifasciata",
+    "category": "Indoor",
+    "origin": "West Africa",
+    "watering": "Minimum: every 2-3 weeks, less in winter",
+    "sunlight": "Low to bright light; tolerates some direct sun",
+    "care_level": "Easy",
+    "description": "Upright sword-like leaves. Very hard to kill, as long as it is not overwatered. Rot from wet soil is the main cause of death. Good for beginners and dim corners.",
+    "image": "plants/snake-plant.jpg"
+  },
+  {
+    "common_name": "Pothos",
+    "scientific_name": "Epipremnum aureum",
+    "category": "Indoor",
+    "origin": "Solomon Islands",
+    "watering": "Average: when the top few cm of soil are dry",
+    "sunlight": "Low to bright indirect light",
+    "care_level": "Easy",
+    "description": "Trailing vine for shelves and hanging pots. Cuttings root easily in a glass of water. Drooping leaves mean it needs water. Toxic to pets.",
+    "image": "plants/pothos.jpg"
+  },
+  {
+    "common_name": "ZZ Plant",
+    "scientific_name": "Zamioculcas zamiifolia",
+    "category": "Indoor",
+    "origin": "Eastern Africa",
+    "watering": "Minimum: when the soil is fully dry, every 2-3 weeks",
+    "sunlight": "Low to bright indirect light",
+    "care_level": "Easy",
+    "description": "Glossy leaves on thick stems that grow from water-storing rhizomes, so it handles neglect well. Overwatering is the main risk. Good for offices with no windows.",
+    "image": "plants/zz-plant.jpg"
+  },
+  {
+    "common_name": "Peace Lily",
+    "scientific_name": "Spathiphyllum",
+    "category": "Indoor",
+    "origin": "Tropical Americas",
+    "watering": "Frequent: keep the soil lightly moist",
+    "sunlight": "Medium to bright indirect light",
+    "care_level": "Easy",
+    "description": "Dark green leaves and white flowers. It droops dramatically when thirsty and recovers quickly after watering. Brown tips usually mean dry air or tap-water salts. Toxic to pets.",
+    "image": "plants/peace-lily.jpg"
+  },
+  {
+    "common_name": "Bougainvillea",
+    "scientific_name": "Bougainvillea glabra",
+    "category": "Flowers",
+    "origin": "Brazil",
+    "watering": "Minimum: deep water once the soil dries; more in summer",
+    "sunlight": "Full sun",
+    "care_level": "Easy",
+    "description": "Seen on walls all over Bahrain, with pink, purple, orange or white bracts. It flowers best when slightly dry and in full sun, and too much water gives leaves instead of flowers. Prune after flowering. Has thorns.",
+    "image": "plants/bougainvillea.jpg"
+  },
+  {
+    "common_name": "Hibiscus",
+    "scientific_name": "Hibiscus rosa-sinensis",
+    "category": "Flowers",
+    "origin": "East Asia",
+    "watering": "Frequent: daily in Bahrain's summer, every 2-3 days in winter",
+    "sunlight": "Full sun to part shade",
+    "care_level": "Medium",
+    "description": "Large red, pink, yellow or orange flowers that each last one day. A common garden shrub in Bahrain. Feed it regularly in the warm months and watch for whitefly and mealybugs.",
+    "image": "plants/hibiscus.jpg"
+  },
+  {
+    "common_name": "Arabian Jasmine",
+    "scientific_name": "Jasminum sambac",
+    "category": "Flowers",
+    "origin": "South and Southeast Asia",
+    "watering": "Frequent: keep the soil moist in summer",
+    "sunlight": "Full sun to part shade",
+    "care_level": "Easy",
+    "description": "Known locally as \"yasmeen\" or \"full\", with very fragrant white flowers used in garlands. It blooms through the hot months. Prune after flowering to keep it bushy.",
+    "image": "plants/arabian-jasmine.jpg"
+  },
+  {
+    "common_name": "Frangipani",
+    "scientific_name": "Plumeria rubra",
+    "category": "Flowers",
+    "origin": "Mexico and Central America",
+    "watering": "Minimum: when the soil is dry; very little in winter",
+    "sunlight": "Full sun",
+    "care_level": "Easy",
+    "description": "Fragrant waxy flowers in white, yellow or pink. Handles Bahrain's heat well. It may drop its leaves in winter, which is normal. Overwatering a dormant plant causes rot.",
+    "image": "plants/frangipani.jpg"
+  },
+  {
+    "common_name": "Desert Rose",
+    "scientific_name": "Adenium obesum",
+    "category": "Flowers",
+    "origin": "Arabian Peninsula and East Africa",
+    "watering": "Minimum: when the soil is fully dry; almost none in winter",
+    "sunlight": "Full sun",
+    "care_level": "Easy",
+    "description": "Native to the region, with a swollen trunk and pink, red or white flowers. One of the best plants for Bahrain's heat and sun. Use a sandy, fast-draining mix, because wet soil rots the trunk. The sap is toxic.",
+    "image": "plants/desert-rose.jpg"
+  },
+  {
+    "common_name": "Oleander",
+    "scientific_name": "Nerium oleander",
+    "category": "Outdoor",
+    "origin": "Mediterranean and Southwest Asia",
+    "watering": "Minimum: drought tolerant once established",
+    "sunlight": "Full sun",
+    "care_level": "Easy",
+    "description": "A tough flowering shrub used along roads and gardens in Bahrain, and it tolerates heat, wind and some salt. Every part is highly poisonous, so keep it away from children and pets.",
+    "image": "plants/oleander.jpg"
+  },
+  {
+    "common_name": "Lantana",
+    "scientific_name": "Lantana camara",
+    "category": "Outdoor",
+    "origin": "Tropical Americas",
+    "watering": "Minimum: when the soil is dry",
+    "sunlight": "Full sun",
+    "care_level": "Easy",
+    "description": "Clusters of small multicolored flowers that attract butterflies. Very heat and drought tolerant. The berries are toxic.",
+    "image": "plants/lantana.jpg"
+  },
+  {
+    "common_name": "Henna",
+    "scientific_name": "Lawsonia inermis",
+    "category": "Outdoor",
+    "origin": "North Africa, Arabia and South Asia",
+    "watering": "Average: deep watering once or twice a week in summer",
+    "sunlight": "Full sun",
+    "care_level": "Easy",
+    "description": "The traditional henna plant, grown in Gulf gardens for its leaves and fragrant flowers. It is well suited to the heat. It can be kept as a hedge with regular pruning.",
+    "image": "plants/henna.jpg"
+  },
+  {
+    "common_name": "Jacob's Coat",
+    "scientific_name": "Acalypha wilkesiana",
+    "category": "Outdoor",
+    "origin": "Pacific Islands",
+    "watering": "Frequent: keep the soil moist, especially in summer",
+    "sunlight": "Full sun to part shade",
+    "care_level": "Easy",
+    "description": "Also called copperleaf. Grown for its mottled red, copper, pink and green leaves rather than its flowers, and common as a hedge in Bahraini gardens. More sun gives brighter colors. Prune in spring to keep it dense.",
+    "image": "plants/jacobs-coat.jpg"
+  },
+  {
+    "common_name": "Aloe Vera",
+    "scientific_name": "Aloe vera",
+    "category": "Succulents",
+    "origin": "Arabian Peninsula",
+    "watering": "Minimum: when the soil is fully dry, every 2-3 weeks",
+    "sunlight": "Bright light; afternoon shade outdoors in summer",
+    "care_level": "Easy",
+    "description": "Thick leaves filled with a soothing gel, often used for burns and skin care. It grows well in Bahrain in pots or the ground. In full summer sun the leaves can turn brown-red, so give it some shade. Overwatering is the main cause of death.",
+    "image": "plants/aloe-vera.jpg"
+  },
+  {
+    "common_name": "Jade Plant",
+    "scientific_name": "Crassula ovata",
+    "category": "Succulents",
+    "origin": "South Africa",
+    "watering": "Minimum: when the soil is fully dry",
+    "sunlight": "Bright light with some direct morning sun",
+    "care_level": "Easy",
+    "description": "Fleshy round leaves on woody stems that slowly grow into a small tree-like shape. Sometimes called the money plant. Indoors near a bright window or outdoors in partial shade. It grows less in Bahrain's summer heat, so water less then.",
+    "image": "plants/jade-plant.jpg"
+  },
+  {
+    "common_name": "Kalanchoe",
+    "scientific_name": "Kalanchoe blossfeldiana",
+    "category": "Succulents",
+    "origin": "Madagascar",
+    "watering": "Minimum: when the soil is dry",
+    "sunlight": "Bright light with some direct sun",
+    "care_level": "Easy",
+    "description": "A succulent sold in flower in red, pink, orange or yellow. It reblooms when it gets long nights, as in Bahrain's winter. Toxic to pets.",
+    "image": "plants/kalanchoe.jpg"
+  }
+]
