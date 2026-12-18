@@ -1,4 +1,9 @@
-{% extends 'base.html' %}
-{% block content %}
-    <h1>Homepage</h1>
-{% endblock %}
+{% extends 'base.html' %} {% block content %} {% if user.is_authenticated %}
+<h1>Welcome {{ user.username }}!</h1>
+<p>Discover plants and care for them with ease</p>
+<a href="/plants">Browse Plants</a>
+{% else %}
+<h1>Welcome to Nabatati 🌱</h1>
+<p>Discover plants and care for them with ease</p>
+<a href="/plants">Browse Plants</a>
+{% endif %} {% endblock %}
