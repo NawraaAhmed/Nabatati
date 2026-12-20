@@ -1,8 +1,10 @@
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 
-from main_app.models import Plant
+from main_app.models import Plant, UserPlant
+from main_app.forms import UserPlantForm
 
 
 def home(request):
@@ -32,3 +34,24 @@ def plant_list(request):
 def plant_detail(request, plant_id):
     plant = Plant.objects.get(id=plant_id)
     return render(request, 'plant_detail.html', {'plant': plant})
+
+
+@login_required
+def add_user_plant(request, plant_id):
+    plant = Plant.objects.get(id=plant_id)
+    if request.method == 'POST':
+        form = UserPlantForm(request.POST)
+        if form.is_valid():
+            form.instance.user = request.user # the logged in user
+            form.instance.plant = plant # the plant from the catalog
+            form.save()
+            return redirect('/my-plants/')
+    else:
+        form = UserPlantForm()
+    return render(request, 'user_plant_form.html', {'form': form, 'plant': plant})
+
+
+@login_required
+def my_plants(request):
+    user_plants = UserPlant.objects.filter(user=request.user)
+    return render(request, 'my_plants.html', {'user_plants': user_plants})
