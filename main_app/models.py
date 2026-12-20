@@ -45,6 +45,17 @@ class UserPlant(models.Model):
         ('Sick', 'Sick')
     ]
 
+    LOCATION_CHOICES = [
+        ('Living Room', 'Living Room'),
+        ('Bedroom', 'Bedroom'),
+        ('Kitchen', 'Kitchen'),
+        ('Bathroom', 'Bathroom'),
+        ('Office', 'Office'),
+        ('Balcony', 'Balcony'),
+        ('Garden', 'Garden'),
+        ('Other', 'Other')
+    ]
+
     user = models.ForeignKey(
         get_user_model(),
         on_delete=models.CASCADE,
@@ -59,7 +70,7 @@ class UserPlant(models.Model):
 
     nickname = models.CharField(max_length=100, null=True, blank=True)
     date_added = models.DateField(auto_now_add=True)
-    location = models.CharField(max_length=100, null=True, blank=True)
+    location = models.CharField(max_length=100, choices=LOCATION_CHOICES, null=True, blank=True)
     health_status = models.CharField(
         max_length=30,
         choices=HEALTH_CHOICES,
