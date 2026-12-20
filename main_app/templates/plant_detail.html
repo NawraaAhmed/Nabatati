@@ -18,5 +18,9 @@
 <p>Watering: {{ plant.watering }}</p>
 <p>Sunlight: {{ plant.sunlight }}</p>
 
+{% if user.is_authenticated %}
+<a href="/plants/{{ plant.id }}/add/">Add to My Plants</a>
+{% endif %}
+
 <a href="/plants/">Back to Plants</a>
 {% endblock content %}
