@@ -4,4 +4,4 @@ from django import forms
 class UserPlantForm(forms.ModelForm):
     class Meta:
         model = UserPlant
-        fields = ['nickname', 'location', 'notes']
+        fields = ['nickname', 'location', 'health_status', 'notes']

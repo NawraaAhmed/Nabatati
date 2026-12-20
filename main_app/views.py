@@ -1,7 +1,7 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from main_app.models import Plant, UserPlant
 from main_app.forms import UserPlantForm
@@ -56,15 +56,17 @@ def my_plants(request):
     user_plants = UserPlant.objects.filter(user=request.user)
     return render(request, 'my_plants.html', {'user_plants': user_plants})
 
+@login_required
 def delete_user_plant(request, user_plant_id):
-    user_plant = UserPlant.objects.get(id=user_plant_id)
+    user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
     if request.method == 'POST':
         user_plant.delete()
         return redirect('/my-plants/')
     return render(request, 'confirm_delete.html', {'user_plant': user_plant})
 
+@login_required
 def edit_user_plant(request, user_plant_id):
-    user_plant = UserPlant.objects.get(id=user_plant_id)
+    user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
     if request.method == 'POST':
         form = UserPlantForm(request.POST, instance=user_plant)
         if form.is_valid():
@@ -72,4 +74,4 @@ def edit_user_plant(request, user_plant_id):
             return redirect('/my-plants/')
     else:
         form = UserPlantForm(instance=user_plant)
-    return render(request, 'user_plant_form.html', {'form': form, 'plant': user_plant.plant})
+    return render(request, 'user_plant_form.html', {'form': form, 'plant': user_plant.plant, 'user_plant': user_plant})

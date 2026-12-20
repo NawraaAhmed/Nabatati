@@ -1,11 +1,19 @@
 {% extends 'base.html' %} {% block content %}
+{% if user_plant %}
+<h1>Edit {{ user_plant.nickname|default:plant.common_name }}</h1>
+{% else %}
 <h1>Add {{ plant.common_name }} to My Plants</h1>
+{% endif %}
 
 <form method="post">
   {% csrf_token %} {{ form }}
-  <button>Add Plant</button>
+  <button>{% if user_plant %}Save Changes{% else %}Add Plant{% endif %}</button>
 </form>
 
+{% if user_plant %}
+<a href="/my-plants/">Cancel</a>
+{% else %}
 <a href="/plants/{{ plant.id }}/">Cancel</a>
+{% endif %}
 
 {% endblock content %}
