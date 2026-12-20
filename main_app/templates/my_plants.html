@@ -1,0 +1,32 @@
+{% extends 'base.html' %} {% block content %}
+<h1>My Plants 🪴</h1>
+
+{% for user_plant in user_plants %}
+<div>
+  {% if user_plant.plant.image %}
+  <img
+    src="{{ user_plant.plant.image.url }}"
+    alt="{{ user_plant.plant.common_name }}"
+    width="200"
+  />
+  {% endif %} {% if user_plant.nickname %}
+  <h2>{{ user_plant.nickname }}</h2>
+  {% else %}
+  <h2>{{ user_plant.plant.common_name }}</h2>
+  {% endif %}
+
+  <p>Plant: {{ user_plant.plant.common_name }}</p>
+  {% if user_plant.location %}
+  <p>Location: {{ user_plant.location }}</p>
+  {% endif %}
+  <p>Health: {{ user_plant.health_status }}</p>
+  <p>Added on: {{ user_plant.date_added }}</p>
+
+  <a href="/my-plants/{{ user_plant.id }}/edit/">Edit Plant</a>
+  <a href="/my-plants/{{ user_plant.id }}/delete/">Delete Plant</a>
+</div>
+<hr />
+{% empty %}
+<p>You have no plants yet.</p>
+<a href="/plants/">Browse Plants</a>
+{% endfor %} {% endblock content %}

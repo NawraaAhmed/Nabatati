@@ -55,3 +55,21 @@ def add_user_plant(request, plant_id):
 def my_plants(request):
     user_plants = UserPlant.objects.filter(user=request.user)
     return render(request, 'my_plants.html', {'user_plants': user_plants})
+
+def delete_user_plant(request, user_plant_id):
+    user_plant = UserPlant.objects.get(id=user_plant_id)
+    if request.method == 'POST':
+        user_plant.delete()
+        return redirect('/my-plants/')
+    return render(request, 'confirm_delete.html', {'user_plant': user_plant})
+
+def edit_user_plant(request, user_plant_id):
+    user_plant = UserPlant.objects.get(id=user_plant_id)
+    if request.method == 'POST':
+        form = UserPlantForm(request.POST, instance=user_plant)
+        if form.is_valid():
+            form.save()
+            return redirect('/my-plants/')
+    else:
+        form = UserPlantForm(instance=user_plant)
+    return render(request, 'user_plant_form.html', {'form': form, 'plant': user_plant.plant})
