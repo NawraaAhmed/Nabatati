@@ -77,11 +77,30 @@ class UserPlant(models.Model):
         default='Healthy'
     )
     notes = models.TextField(null=True, blank=True)
+    water_every_days = models.PositiveIntegerField('Water every (days)', null=True, blank=True)
 
     def __str__(self):
         if self.nickname:
             return f"{self.nickname} - {self.user.username}"
         return f"{self.plant.common_name} - {self.user.username}"
+
+    def days_since_watered(self):
+        last_watering = self.care_logs.filter(activity_type='Watering').first()
+        if last_watering:
+            return (date.today() - last_watering.activity_date).days
+        return None
+
+    def days_until_watering(self):
+        if not self.water_every_days:
+            return None
+        days = self.days_since_watered()
+        if days is None:
+            return 0 # never watered, so it needs water now
+        return self.water_every_days - days
+
+    def needs_water(self):
+        days_left = self.days_until_watering()
+        return days_left is not None and days_left <= 0
 
     class Meta:
         db_table = 'user_plant'
@@ -91,10 +110,10 @@ class UserPlant(models.Model):
 class CareLog(models.Model):
 
     ACTIVITY_CHOICES = [
-        ('Watering', 'Watering'),
-        ('Fertilizing', 'Fertilizing'),
-        ('Pruning', 'Pruning'),
-        ('Repotting', 'Repotting')
+        ('Watering', '💧 Watering'),
+        ('Fertilizing', '🌱 Fertilizing'),
+        ('Pruning', '✂️ Pruning'),
+        ('Repotting', '🪴 Repotting')
     ]
 
     activity_type = models.CharField(max_length=30, choices=ACTIVITY_CHOICES)
