@@ -1,6 +1,17 @@
 {% extends 'base.html' %} {% block content %}
 <h1>Discover Plants 🌱</h1>
 
+<form action="/plants/" method="get">
+  <button>All</button>
+  {% for value, label in categories %}
+  <button name="category" value="{{ value }}">{{ label }}</button>
+  {% endfor %}
+</form>
+
+{% if selected_category %}
+<h2>{{ selected_category }} Plants</h2>
+{% endif %}
+
 {% for plant in plants %}
 <div>
   {% if plant.image %}
