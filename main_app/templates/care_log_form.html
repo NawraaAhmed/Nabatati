@@ -1,0 +1,18 @@
+{% extends 'base.html' %} {% block content %}
+{% if form.instance.id %}
+<h1>Edit Care Log</h1>
+{% else %}
+<h1>Add Care Log for {{ user_plant.nickname|default:user_plant.plant.common_name }}</h1>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %} {{ form }}
+  {% if form.instance.id %}
+  <button>Save Changes</button>
+  {% else %}
+  <button>Add Care Log</button>
+  {% endif %}
+</form>
+
+<a href="/my-plants/{{ user_plant.id }}/">Cancel</a>
+{% endblock content %}
