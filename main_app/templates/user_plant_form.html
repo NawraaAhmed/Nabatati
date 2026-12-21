@@ -11,7 +11,7 @@
 </form>
 
 {% if user_plant %}
-<a href="/my-plants/">Cancel</a>
+<a href="/my-plants/{{ user_plant.id }}/">Cancel</a>
 {% else %}
 <a href="/plants/{{ plant.id }}/">Cancel</a>
 {% endif %}
