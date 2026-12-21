@@ -15,15 +15,32 @@
   <h2>{{ user_plant.plant.common_name }}</h2>
   {% endif %}
 
-  <p>Plant: {{ user_plant.plant.common_name }}</p>
-  {% if user_plant.location %}
-  <p>Location: {{ user_plant.location }}</p>
+  {% with days=user_plant.days_since_watered %}
+  <p>
+    💧 Last watered:
+    {% if days is None %}not yet
+    {% elif days == 0 %}today
+    {% elif days == 1 %}yesterday
+    {% else %}{{ days }} days ago
+    {% endif %}
+  </p>
+  {% endwith %}
+  {% with days_left=user_plant.days_until_watering %}
+  {% if days_left is not None %}
+  {% if days_left <= 0 %}
+  <p><strong>💧 Needs water today!</strong></p>
+  {% elif days_left == 1 %}
+  <p>Next watering tomorrow</p>
+  {% else %}
+  <p>Next watering in {{ days_left }} days</p>
   {% endif %}
-  <p>Health: {{ user_plant.health_status }}</p>
+  {% endif %}
+  {% endwith %}
   <p>Added on: {{ user_plant.date_added }}</p>
 
-  <a href="/my-plants/{{ user_plant.id }}/edit/">Edit Plant</a>
-  <a href="/my-plants/{{ user_plant.id }}/delete/">Delete Plant</a>
+  <form action="/my-plants/{{ user_plant.id }}/" method="get">
+    <button>View Plant</button>
+  </form>
 </div>
 <hr />
 {% empty %}
