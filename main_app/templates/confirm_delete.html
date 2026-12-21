@@ -8,6 +8,8 @@
   <button>Yes, Delete</button>
 </form>
 
-<a href="/my-plants/{{ user_plant.id }}/">Cancel</a>
+<form action="/my-plants/{{ user_plant.id }}/" method="get">
+  <button>Cancel</button>
+</form>
 
 {% endblock content %}

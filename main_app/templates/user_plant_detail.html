@@ -21,17 +21,25 @@
 <p>Health: {{ user_plant.get_health_status_display }}</p>
 {% with days=user_plant.days_since_watered %}
 <p>
-  💧 Last watered: {% if days is None %}not yet {% elif days == 0 %}today {%elif
-  days == 1 %}yesterday {% else %}{{ days }} days ago {% endif %}
+  💧 Last watered:
+  {% if days is None %}not yet
+  {% elif days == 0 %}today
+  {% elif days == 1 %}yesterday
+  {% else %}{{ days }} days ago
+  {% endif %}
 </p>
-{% endwith %} {% with days_left=user_plant.days_until_watering %} {% if
-days_left is not None %} {% if days_left <= 0 %}
+{% endwith %}
+{% with days_left=user_plant.days_until_watering %}
+{% if days_left is not None %}
+{% if days_left <= 0 %}
 <p><strong>💧 Needs water today!</strong></p>
 {% elif days_left == 1 %}
 <p>Next watering tomorrow</p>
 {% else %}
 <p>Next watering in {{ days_left }} days</p>
-{% endif %} {% endwith %}
+{% endif %}
+{% endif %}
+{% endwith %}
 <p>Added on: {{ user_plant.date_added }}</p>
 {% if user_plant.notes %}
 <p>Notes: {{ user_plant.notes }}</p>
@@ -76,8 +84,8 @@ days_left is not None %} {% if days_left <= 0 %}
 {% for care_log in user_plant.care_logs.all %}
 <div>
   <p>
-    {{ care_log.get_activity_type_display }} - {{ care_log.activity_date|date:"M
-    j, Y" }}
+    {{ care_log.get_activity_type_display }} -
+    {{ care_log.activity_date|date:"M j, Y" }}
   </p>
   {% if care_log.notes %}
   <p>{{ care_log.notes }}</p>

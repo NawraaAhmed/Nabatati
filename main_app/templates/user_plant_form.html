@@ -11,9 +11,13 @@
 </form>
 
 {% if user_plant %}
-<a href="/my-plants/{{ user_plant.id }}/">Cancel</a>
+<form action="/my-plants/{{ user_plant.id }}/" method="get">
+  <button>Cancel</button>
+</form>
 {% else %}
-<a href="/plants/{{ plant.id }}/">Cancel</a>
+<form action="/plants/{{ plant.id }}/" method="get">
+  <button>Cancel</button>
+</form>
 {% endif %}
 
 {% endblock content %}
