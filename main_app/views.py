@@ -190,8 +190,8 @@ def add_care_log(request, user_plant_id):
             form.instance.user_plant = user_plant 
             care_log = form.save()
             messages.success(request, 'Care log added ✅')
-            # back to the calendar month of the new log
-            return redirect(f'/my-plants/{user_plant.id}/?month={care_log.activity_date:%Y-%m}')
+
+            return redirect(f'/my-plants/{user_plant.id}/?month={care_log.activity_date:%Y-%m}#notes')
     else:
         form = CareLogForm()
     return render(request, 'care_log_form.html', {'form': form, 'user_plant': user_plant})
@@ -199,7 +199,6 @@ def add_care_log(request, user_plant_id):
 
 @login_required
 def toggle_care_log(request, user_plant_id):
-    # a click on a calendar day: adds the chosen activity on that day, or removes it if it's already there
     if request.user.is_staff:
         return redirect('/admin/')
     user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
@@ -221,18 +220,17 @@ def toggle_care_log(request, user_plant_id):
         form.save()
         messages.success(request, 'Care log added ✅')
     elif care_log.notes:
-        # don't lose notes with one click
         messages.info(request, 'This log has notes, edit or delete it from the list below')
     else:
         care_log.delete()
         messages.success(request, 'Care log removed 🗑️')
 
-    return redirect(f'/my-plants/{user_plant.id}/?month={day:%Y-%m}')
+    return redirect(f'/my-plants/{user_plant.id}/?month={day:%Y-%m}#calendar')
 
 
 @login_required
 def edit_care_log(request, care_log_id):
-    if request.user.is_staff: # admins manage the app from /admin/
+    if request.user.is_staff:
         return redirect('/admin/')
     care_log = get_object_or_404(CareLog, id=care_log_id, user_plant__user=request.user)
     if request.method == 'POST':
@@ -240,7 +238,7 @@ def edit_care_log(request, care_log_id):
         if form.is_valid():
             form.save()
             messages.success(request, 'Care log updated ✏️')
-            return redirect(f'/my-plants/{care_log.user_plant.id}/')
+            return redirect(f'/my-plants/{care_log.user_plant.id}/?month={care_log.activity_date:%Y-%m}#notes')
     else:
         form = CareLogForm(instance=care_log)
     return render(request, 'care_log_form.html', {'form': form, 'user_plant': care_log.user_plant})
@@ -254,7 +252,7 @@ def delete_care_log(request, care_log_id):
     if request.method == 'POST':
         care_log.delete()
         messages.success(request, 'Care log deleted 🗑️')
-    return redirect(f'/my-plants/{care_log.user_plant.id}/')
+    return redirect(f'/my-plants/{care_log.user_plant.id}/#notes')
 
 
 @login_required
