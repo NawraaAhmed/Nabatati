@@ -137,9 +137,9 @@ class CareLog(models.Model):
 class PlantRequest(models.Model):
 
     STATUS_CHOICES = [
-        ('Pending', '⏳ Pending'),
-        ('Approved', '✅ Approved'),
-        ('Rejected', '❌ Rejected')
+        ('Pending', 'Pending ⏳'),
+        ('Approved', 'Approved ✅'),
+        ('Rejected', 'Rejected ❌')
     ]
 
     user = models.ForeignKey(
