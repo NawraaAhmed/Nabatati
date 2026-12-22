@@ -132,3 +132,39 @@ class CareLog(models.Model):
     class Meta:
         db_table = 'care_log'
         ordering = ['-activity_date']
+
+
+class PlantRequest(models.Model):
+
+    STATUS_CHOICES = [
+        ('Pending', '⏳ Pending'),
+        ('Approved', '✅ Approved'),
+        ('Rejected', '❌ Rejected')
+    ]
+
+    user = models.ForeignKey(
+        get_user_model(),
+        on_delete=models.CASCADE,
+        related_name='plant_requests'
+    )
+
+    common_name = models.CharField(max_length=100)
+    scientific_name = models.CharField(max_length=150, null=True, blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Pending')
+    admin_note = models.TextField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    plant = models.ForeignKey(
+        Plant,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='requests'
+    )
+
+    def __str__(self):
+        return f"{self.common_name} - {self.user.username}"
+
+    class Meta:
+        db_table = 'plant_request'
+        ordering = ['-created_at']
