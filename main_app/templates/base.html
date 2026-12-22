@@ -6,6 +6,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Nabatati</title>
         <link rel="stylesheet" href="{% static "css/global.css" %}">
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="{% static "js/alerts.js" %}" defer></script>
         {% block head %}{% endblock head %}
     </head>
     <body>
@@ -19,7 +21,7 @@
                 <a href="/my-plants/">My Plants</a>
                 <a href="/plant-requests/">My Requests</a>
                 {% endif %}
-                <form action="/auth/logout/" method="post">
+                <form action="/auth/logout/" method="post" data-confirm="Log out?" data-confirm-text="" data-confirm-icon="question" data-confirm-button="Yes, log out">
                     {% csrf_token %}
                     <button>Logout</button>
                 </form>
@@ -29,6 +31,13 @@
                 <a href="/signup">Signup</a>
             {% endif %}
         </nav>
+        {% if messages %}
+        <ul id="messages" hidden>
+            {% for message in messages %}
+            <li data-level="{{ message.level_tag }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
         <main>
             {% block content %}{% endblock %}
         </main>

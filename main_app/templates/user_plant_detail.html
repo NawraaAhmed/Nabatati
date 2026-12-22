@@ -49,7 +49,8 @@
   <form action="/my-plants/{{ user_plant.id }}/edit/" method="get">
     <button>Edit Plant</button>
   </form>
-  <form action="/my-plants/{{ user_plant.id }}/delete/" method="get">
+  <form action="/my-plants/{{ user_plant.id }}/delete/" method="post" data-confirm="Delete {{ user_plant.nickname|default:user_plant.plant.common_name }}?" data-confirm-text="This plant and its care history will be removed.">
+    {% csrf_token %}
     <button>Delete Plant</button>
   </form>
 </div>
@@ -94,7 +95,7 @@
   <form action="/care-logs/{{ care_log.id }}/edit/" method="get">
     <button>Edit</button>
   </form>
-  <form action="/care-logs/{{ care_log.id }}/delete/" method="post">
+  <form action="/care-logs/{{ care_log.id }}/delete/" method="post" data-confirm="Delete this care log?">
     {% csrf_token %}
     <button>Delete</button>
   </form>

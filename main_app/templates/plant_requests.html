@@ -22,7 +22,7 @@
   <form action="/plant-requests/{{ plant_request.id }}/edit/" method="get">
     <button>Edit</button>
   </form>
-  <form action="/plant-requests/{{ plant_request.id }}/delete/" method="post">
+  <form action="/plant-requests/{{ plant_request.id }}/delete/" method="post" data-confirm="Delete this request?">
     {% csrf_token %}
     <button>Delete</button>
   </form>
