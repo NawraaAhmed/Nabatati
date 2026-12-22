@@ -1,4 +1,13 @@
-{% extends 'base.html' %} {% block content %} {% if user.is_authenticated %}
+{% extends 'base.html' %} {% block content %} {% if user.is_staff %}
+<h1>Welcome {{ user.username }}! 🛠️</h1>
+{% if pending_requests_count > 0 %}
+<p>📝 {{ pending_requests_count }} plant request{{ pending_requests_count|pluralize }} waiting for review</p>
+<a href="/admin/main_app/plantrequest/?status__exact=Pending">Review Requests</a>
+{% else %}
+<p>No pending plant requests 🌿</p>
+{% endif %}
+<a href="/admin/main_app/plant/add/">Add a Plant to the Catalog</a>
+{% elif user.is_authenticated %}
 <h1>Welcome {{ user.username }}!</h1>
 {% if plants_count == 0 %}
 <p>You have no plants yet. Let's add your first one! 🌱</p>

@@ -1,0 +1,36 @@
+{% extends 'base.html' %} {% block content %}
+<h1>My Plant Requests 📝</h1>
+
+<form action="/plant-requests/new/" method="get">
+  <button>Request a Plant</button>
+</form>
+
+{% for plant_request in plant_requests %}
+<div>
+  <h2>{{ plant_request.common_name }}</h2>
+  {% if plant_request.scientific_name %}
+  <p><em>{{ plant_request.scientific_name }}</em></p>
+  {% endif %}
+  <p>Status: {{ plant_request.get_status_display }}</p>
+  <p>Requested on: {{ plant_request.created_at|date }}</p>
+
+  {% if plant_request.admin_note %}
+  <p>Admin note: {{ plant_request.admin_note }}</p>
+  {% endif %}
+
+  {% if plant_request.status == 'Pending' %}
+  <form action="/plant-requests/{{ plant_request.id }}/edit/" method="get">
+    <button>Edit</button>
+  </form>
+  <form action="/plant-requests/{{ plant_request.id }}/delete/" method="post">
+    {% csrf_token %}
+    <button>Delete</button>
+  </form>
+  {% elif plant_request.status == 'Approved' and plant_request.plant %}
+  <a href="/plants/{{ plant_request.plant.id }}/">See it in the catalog 🌱</a>
+  {% endif %}
+</div>
+<hr />
+{% empty %}
+<p>You have no plant requests yet.</p>
+{% endfor %} {% endblock content %}

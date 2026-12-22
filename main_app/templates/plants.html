@@ -24,4 +24,10 @@
 <hr />
 {% empty %}
 <p>No plants available.</p>
-{% endfor %} {% endblock content%}
+{% endfor %}
+
+{% if not user.is_staff %}
+<p>Can't find the plant you're looking for?</p>
+<a href="/plant-requests/new/">Request a Plant</a>
+{% endif %}
+ {% endblock content%}

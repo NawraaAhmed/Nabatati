@@ -1,0 +1,25 @@
+{% extends 'base.html' %} {% block content %}
+{% if form.instance.id %}
+<h1>Edit Plant Request</h1>
+{% else %}
+<h1>Request a Plant 🌱</h1>
+<p>Can't find your plant in our catalog? Tell us and we'll add it.</p>
+{% endif %}
+
+{% if error %}
+<p>{{ error }}</p>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %} {{ form }}
+  {% if form.instance.id %}
+  <button>Save Changes</button>
+  {% else %}
+  <button>Send Request</button>
+  {% endif %}
+</form>
+
+<form action="/plant-requests/" method="get">
+  <button>Cancel</button>
+</form>
+{% endblock content %}
