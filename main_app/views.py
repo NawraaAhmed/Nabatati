@@ -1,3 +1,6 @@
+import calendar
+from datetime import date, timedelta
+
 from django.contrib import messages
 from django.contrib.auth import login
 from django.db.models import Q
@@ -107,9 +110,44 @@ def user_plant_detail(request, user_plant_id):
     if request.user.is_staff:
         return redirect('/admin/')
     user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
+
+    today = date.today()
+    try:
+        year, month = map(int, request.GET.get('month', '').split('-'))
+        first_day = date(year, month, 1)
+    except ValueError:
+        first_day = today.replace(day=1)
+    prev_month = (first_day - timedelta(days=1)).replace(day=1)
+    next_month = (first_day + timedelta(days=32)).replace(day=1)
+
+    # only icon
+    icons = {value: label.split()[0] for value, label in CareLog.ACTIVITY_CHOICES}
+
+    icons_by_day = {}
+    month_logs = user_plant.care_logs.filter(activity_date__year=first_day.year, activity_date__month=first_day.month)
+    for care_log in month_logs:
+        icons_by_day.setdefault(care_log.activity_date, []).append(icons[care_log.activity_type])
+
+    weeks = []
+    for week in calendar.Calendar(firstweekday=calendar.SUNDAY).monthdatescalendar(first_day.year, first_day.month):
+        days = []
+        for day in week:
+            if day.month == first_day.month:
+                days.append({'date': day, 'icons': icons_by_day.get(day, [])})
+            else:
+                days.append(None)
+        weeks.append(days)
+
     return render(request, 'user_plant_detail.html', {
         'user_plant': user_plant,
         'activity_choices': CareLog.ACTIVITY_CHOICES,
+        'weeks': weeks,
+        'first_day': first_day,
+        'prev_month': prev_month,
+        'next_month': next_month,
+        'today': today,
+        # only the logs with notes are listed under the calendar
+        'notes_logs': user_plant.care_logs.exclude(notes__isnull=True).exclude(notes=''),
     })
 
 @login_required
@@ -150,12 +188,46 @@ def add_care_log(request, user_plant_id):
         form = CareLogForm(request.POST)
         if form.is_valid():
             form.instance.user_plant = user_plant 
-            form.save()
+            care_log = form.save()
             messages.success(request, 'Care log added ✅')
-            return redirect(f'/my-plants/{user_plant.id}/')
+            # back to the calendar month of the new log
+            return redirect(f'/my-plants/{user_plant.id}/?month={care_log.activity_date:%Y-%m}')
     else:
         form = CareLogForm()
     return render(request, 'care_log_form.html', {'form': form, 'user_plant': user_plant})
+
+
+@login_required
+def toggle_care_log(request, user_plant_id):
+    # a click on a calendar day: adds the chosen activity on that day, or removes it if it's already there
+    if request.user.is_staff:
+        return redirect('/admin/')
+    user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
+    if request.method != 'POST':
+        return redirect(f'/my-plants/{user_plant.id}/')
+
+    form = CareLogForm(request.POST)
+    if not form.is_valid():
+        return redirect(f'/my-plants/{user_plant.id}/')
+
+    day = form.cleaned_data['activity_date']
+    care_log = user_plant.care_logs.filter(
+        activity_type=form.cleaned_data['activity_type'],
+        activity_date=day,
+    ).first()
+
+    if care_log is None:
+        form.instance.user_plant = user_plant
+        form.save()
+        messages.success(request, 'Care log added ✅')
+    elif care_log.notes:
+        # don't lose notes with one click
+        messages.info(request, 'This log has notes, edit or delete it from the list below')
+    else:
+        care_log.delete()
+        messages.success(request, 'Care log removed 🗑️')
+
+    return redirect(f'/my-plants/{user_plant.id}/?month={day:%Y-%m}')
 
 
 @login_required
