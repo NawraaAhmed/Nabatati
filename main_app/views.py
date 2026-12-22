@@ -74,6 +74,8 @@ def add_user_plant(request, plant_id):
             return redirect('/my-plants/')
     else:
         form = UserPlantForm()
+    if plant.watering:
+        form.fields['water_every_days'].help_text = f'Recommended: {plant.watering}'
     return render(request, 'user_plant_form.html', {'form': form, 'plant': plant})
 
 
@@ -117,6 +119,8 @@ def edit_user_plant(request, user_plant_id):
             return redirect(f'/my-plants/{user_plant.id}/')
     else:
         form = UserPlantForm(instance=user_plant)
+    if user_plant.plant.watering:
+        form.fields['water_every_days'].help_text = f'Recommended: {user_plant.plant.watering}'
     return render(request, 'user_plant_form.html', {'form': form, 'plant': user_plant.plant, 'user_plant': user_plant})
 
 
