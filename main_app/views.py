@@ -3,13 +3,18 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
 
-from main_app.models import Plant, UserPlant, CareLog
-from main_app.forms import UserPlantForm, CareLogForm
+from main_app.models import Plant, UserPlant, CareLog, PlantRequest
+from main_app.forms import UserPlantForm, CareLogForm, PlantRequestForm
 
 
 def home(request):
     if not request.user.is_authenticated:
         return render(request, 'home.html')
+
+    if request.user.is_staff:
+        return render(request, 'home.html', {
+            'pending_requests_count': PlantRequest.objects.filter(status='Pending').count(),
+        })
 
     user_plants = UserPlant.objects.filter(user=request.user)
     needs_water_count = 0
@@ -57,6 +62,8 @@ def plant_detail(request, plant_id):
 
 @login_required
 def add_user_plant(request, plant_id):
+    if request.user.is_staff: # admins manage the app from /admin/
+        return redirect('/admin/')
     plant = get_object_or_404(Plant, id=plant_id)
     if request.method == 'POST':
         form = UserPlantForm(request.POST)
@@ -72,12 +79,16 @@ def add_user_plant(request, plant_id):
 
 @login_required
 def my_plants(request):
+    if request.user.is_staff: # admins manage the app from /admin/
+        return redirect('/admin/')
     user_plants = UserPlant.objects.filter(user=request.user)
     return render(request, 'my_plants.html', {'user_plants': user_plants})
 
 
 @login_required
 def user_plant_detail(request, user_plant_id):
+    if request.user.is_staff: # admins manage the app from /admin/
+        return redirect('/admin/')
     user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
     return render(request, 'user_plant_detail.html', {
         'user_plant': user_plant,
@@ -86,6 +97,8 @@ def user_plant_detail(request, user_plant_id):
 
 @login_required
 def delete_user_plant(request, user_plant_id):
+    if request.user.is_staff: # admins manage the app from /admin/
+        return redirect('/admin/')
     user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
     if request.method == 'POST':
         user_plant.delete()
@@ -94,6 +107,8 @@ def delete_user_plant(request, user_plant_id):
 
 @login_required
 def edit_user_plant(request, user_plant_id):
+    if request.user.is_staff: # admins manage the app from /admin/
+        return redirect('/admin/')
     user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
     if request.method == 'POST':
         form = UserPlantForm(request.POST, instance=user_plant)
@@ -107,6 +122,8 @@ def edit_user_plant(request, user_plant_id):
 
 @login_required
 def add_care_log(request, user_plant_id):
+    if request.user.is_staff: # admins manage the app from /admin/
+        return redirect('/admin/')
     user_plant = get_object_or_404(UserPlant, id=user_plant_id, user=request.user)
     if request.method == 'POST':
         form = CareLogForm(request.POST)
@@ -121,6 +138,8 @@ def add_care_log(request, user_plant_id):
 
 @login_required
 def edit_care_log(request, care_log_id):
+    if request.user.is_staff: # admins manage the app from /admin/
+        return redirect('/admin/')
     care_log = get_object_or_404(CareLog, id=care_log_id, user_plant__user=request.user)
     if request.method == 'POST':
         form = CareLogForm(request.POST, instance=care_log)
@@ -134,7 +153,74 @@ def edit_care_log(request, care_log_id):
 
 @login_required
 def delete_care_log(request, care_log_id):
+    if request.user.is_staff:
+        return redirect('/admin/')
     care_log = get_object_or_404(CareLog, id=care_log_id, user_plant__user=request.user)
     if request.method == 'POST':
         care_log.delete()
     return redirect(f'/my-plants/{care_log.user_plant.id}/')
+
+
+@login_required
+def plant_requests(request):
+    if request.user.is_staff: 
+        return redirect('/admin/')
+    user_requests = PlantRequest.objects.filter(user=request.user)
+    return render(request, 'plant_requests.html', {'plant_requests': user_requests})
+
+
+@login_required
+def add_plant_request(request):
+    if request.user.is_staff:
+        return redirect('/admin/')
+    error = None
+    if request.method == 'POST':
+        form = PlantRequestForm(request.POST)
+        if form.is_valid():
+            name = form.cleaned_data['common_name']
+            if Plant.objects.filter(common_name__iexact=name).exists():
+                error = 'This plant is already in our catalog 🌱'
+            elif PlantRequest.objects.filter(user=request.user, common_name__iexact=name, status='Pending').exists():
+                error = 'You already have a pending request for this plant.'
+            else:
+                form.instance.user = request.user
+                form.save()
+                return redirect('/plant-requests/')
+    else:
+        form = PlantRequestForm()
+    return render(request, 'plant_request_form.html', {'form': form, 'error': error})
+
+
+@login_required
+def edit_plant_request(request, plant_request_id):
+    if request.user.is_staff:
+        return redirect('/admin/')
+    # only pending requests can be changed
+    plant_request = get_object_or_404(PlantRequest, id=plant_request_id, user=request.user, status='Pending')
+    error = None
+    if request.method == 'POST':
+        form = PlantRequestForm(request.POST, instance=plant_request)
+        if form.is_valid():
+            name = form.cleaned_data['common_name']
+            # exclude to prevent duplicate of itself
+            other_requests = PlantRequest.objects.filter(user=request.user, common_name__iexact=name, status='Pending').exclude(id=plant_request.id)
+            if Plant.objects.filter(common_name__iexact=name).exists():
+                error = 'This plant is already in our catalog 🌱'
+            elif other_requests.exists():
+                error = 'You already have a pending request for this plant.'
+            else:
+                form.save()
+                return redirect('/plant-requests/')
+    else:
+        form = PlantRequestForm(instance=plant_request)
+    return render(request, 'plant_request_form.html', {'form': form, 'error': error})
+
+
+@login_required
+def delete_plant_request(request, plant_request_id):
+    if request.user.is_staff:
+        return redirect('/admin/')
+    plant_request = get_object_or_404(PlantRequest, id=plant_request_id, user=request.user, status='Pending')
+    if request.method == 'POST':
+        plant_request.delete()
+    return redirect('/plant-requests/')

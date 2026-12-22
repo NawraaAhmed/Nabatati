@@ -1,4 +1,4 @@
-from .models import UserPlant, CareLog
+from .models import UserPlant, CareLog, PlantRequest
 from django import forms
 
 class UserPlantForm(forms.ModelForm):
@@ -14,3 +14,9 @@ class CareLogForm(forms.ModelForm):
         widgets = {
             'activity_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
         }
+
+
+class PlantRequestForm(forms.ModelForm):
+    class Meta:
+        model = PlantRequest
+        fields = ['common_name', 'scientific_name']
