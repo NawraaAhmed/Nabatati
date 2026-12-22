@@ -1,6 +1,11 @@
 {% extends 'base.html' %} {% block content %}
 <h1>My Plants 🪴</h1>
 
+<form action="/my-plants/" method="get">
+  <input type="search" name="search" value="{{ search }}" placeholder="Search my plants..." />
+  <button>🔍</button>
+</form>
+
 {% for user_plant in user_plants %}
 <div>
   {% if user_plant.plant.image %}
@@ -44,6 +49,10 @@
 </div>
 <hr />
 {% empty %}
+{% if search %}
+<p>No plants match "{{ search }}".</p>
+{% else %}
 <p>You have no plants yet.</p>
 <a href="/plants/">Browse Plants</a>
+{% endif %}
 {% endfor %} {% endblock content %}

@@ -1,4 +1,5 @@
 from django.contrib.auth import login
+from django.db.models import Q
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
@@ -45,14 +46,19 @@ def signup(request):
 
 def plant_list(request):
     category = request.GET.get('category')
+    search = request.GET.get('search', '').strip()
+    plants = Plant.objects.all()
     if category:
-        plants = Plant.objects.filter(category=category)
-    else:
-        plants = Plant.objects.all()
+        plants = plants.filter(category=category)
+    if search:
+        plants = plants.filter(
+            Q(common_name__icontains=search) | Q(scientific_name__icontains=search)
+        )
     return render(request, 'plants.html', {
         'plants': plants,
         'categories': Plant.CATEGORY_CHOICES,
         'selected_category': category,
+        'search': search,
     })
 
 def plant_detail(request, plant_id):
@@ -83,8 +89,15 @@ def add_user_plant(request, plant_id):
 def my_plants(request):
     if request.user.is_staff: # admins manage the app from /admin/
         return redirect('/admin/')
+    search = request.GET.get('search', '').strip()
     user_plants = UserPlant.objects.filter(user=request.user)
-    return render(request, 'my_plants.html', {'user_plants': user_plants})
+    if search: # match the nickname or the plant's common or scientific name
+        user_plants = user_plants.filter(
+            Q(nickname__icontains=search)
+            | Q(plant__common_name__icontains=search)
+            | Q(plant__scientific_name__icontains=search)
+        )
+    return render(request, 'my_plants.html', {'user_plants': user_plants, 'search': search})
 
 
 @login_required

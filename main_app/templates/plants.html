@@ -2,6 +2,17 @@
 <h1>Discover Plants 🌱</h1>
 
 <form action="/plants/" method="get">
+  {% if selected_category %}
+  <input type="hidden" name="category" value="{{ selected_category }}" />
+  {% endif %}
+  <input type="search" name="search" value="{{ search }}" placeholder="Search plants..." />
+  <button>🔍</button>
+</form>
+
+<form action="/plants/" method="get">
+  {% if search %}
+  <input type="hidden" name="search" value="{{ search }}" />
+  {% endif %}
   <button>All</button>
   {% for value, label in categories %}
   <button name="category" value="{{ value }}">{{ label }}</button>
@@ -23,7 +34,11 @@
 </div>
 <hr />
 {% empty %}
+{% if search %}
+<p>No plants match "{{ search }}".</p>
+{% else %}
 <p>No plants available.</p>
+{% endif %}
 {% endfor %}
 
 {% if not user.is_staff %}
