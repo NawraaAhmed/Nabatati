@@ -149,11 +149,11 @@ Then open http://127.0.0.1:8000 in the browser.
 - As a visitor, I want to browse and search plants without making an account.
 - As a user, I want to sign up and log in so I can save my plants.
 - As a user, I want to browse and search plants so I can find the ones I have.
-- As a user, I want to add a plant to My Plants so I can keep track of it.
-- As a user, I want to log when I water or fertilize my plant so I remember what I did.
+- As a user, I want to add, view, edit and delete plants in My Plants.
+- As a user, I want to add, edit and delete care logs for my plant so I remember what I did.
 - As a user, I want to see which plants need water today so I don't forget them.
-- As a user, I want to request a plant that is not in the list.
-- As an admin, I want to add new plants to the list.
+- As a user, I want to request a plant that is not in the list, and edit or delete my request while it is pending.
+- As an admin, I want to add, edit and delete plants in the list.
 - As an admin, I want to review plant requests and approve or reject them.
 
 ## Future Work
@@ -165,7 +165,6 @@ Then open http://127.0.0.1:8000 in the browser.
 ## References
 
 - [Django Documentation](https://docs.djangoproject.com/)
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
 - [SweetAlert2](https://sweetalert2.github.io/) - for the alert messages
 - [Pillow](https://pillow.readthedocs.io/) - for the plant images
 - [python-dotenv](https://pypi.org/project/python-dotenv/) - for the `.env` file
