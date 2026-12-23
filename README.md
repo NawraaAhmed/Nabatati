@@ -12,10 +12,10 @@ You can find your plants in the plant list and add them to your own list. Then y
 
 If you can't find your plant in the list, you can ask the admin to add it.
 
-![plants](screenshots/plants.png)
+![plants](screenshots/plants-page.png)
 *Browse plants, search by name and filter by category.*
 
-![calendar](screenshots/clander.png)
+![calendar](screenshots/calendar.png)
 *Care calendar: pick an activity and click a day to log it.*
 
 ## Technologies Used
