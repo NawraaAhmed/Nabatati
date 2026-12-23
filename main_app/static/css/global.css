@@ -1,4 +1,577 @@
-nav{
-    display: flex;
-    gap:20px
+/* ===== Colors (change them here and the whole site follows) ===== */
+:root {
+  --bg: #f6f4ee; /* page background (cream) */
+  --card: #ffffff; /* cards */
+  --green: #3f6b4a; /* main color */
+  --green-dark: #2f5238; /* main color on hover */
+  --sage: #e3ede0; /* light green */
+  --text: #24302a;
+  --muted: #6b766f; /* grey text */
+  --border: #e4e0d6;
+  --red: #c0392b;
+  --radius: 16px;
+  --shadow: 0 2px 10px rgba(36, 48, 42, 0.07);
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+h1,
+h2 {
+  color: var(--green-dark);
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+a {
+  color: var(--green);
+}
+
+img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ===== Navbar ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 32px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.nav-links .btn {
+  color: white;
+}
+
+/* ===== Buttons ===== */
+/* every <button> is green by default; add .btn to a link to make it look like a button */
+button,
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--green);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--green-dark);
+}
+
+.btn-light {
+  background: var(--sage);
+  color: var(--green-dark);
+}
+
+.btn-light:hover {
+  background: #d2e2cd;
+}
+
+.btn-danger {
+  background: var(--red);
+}
+
+.btn-danger:hover {
+  background: #a33024;
+}
+
+.btn-small {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+/* the logout button looks like a nav link */
+.nav-links button {
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.nav-links button:hover {
+  background: none;
+  color: var(--red);
+}
+
+/* a row of buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+/* ===== Cards & grid ===== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.grid .card {
+  margin: 0;
+  padding: 16px;
+}
+
+.grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* a badge stuck to the top left corner of the card image */
+.card-image {
+  position: relative;
+}
+
+.card-image .badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  border-radius: 12px 0 12px 0; /* same corner as the image, then rounded inside */
+}
+
+.grid h2 {
+  font-size: 1.2rem;
+  margin: 10px 0 6px;
+}
+
+.grid p {
+  margin: 4px 0;
+}
+
+/* ===== Home ===== */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.stats .card {
+  min-width: 240px;
+  margin: 0;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
+/* ===== Search & category filters ===== */
+.search {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin: 20px 0;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pills button {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.pills button:hover,
+.pills button.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+/* ===== Badges ===== */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--green-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* one color for each plant category */
+.badge.indoor {
+  background: #dcecfb;
+  color: #1f5f99;
+}
+
+.badge.outdoor {
+  background: #fdf0d5;
+  color: #8a5a00;
+}
+
+.badge.flowers {
+  background: #fce4ec;
+  color: #a23b65;
+}
+
+.badge.succulents {
+  background: #dff1ee;
+  color: #1f6b5e;
+}
+
+/* the location badge in My Plants: white, on the right, a bit away from the corner */
+.card-image .badge.location {
+  top: 10px;
+  left: auto;
+  right: 10px;
+  border-radius: 999px;
+  background: white;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.badge.water {
+  background: #dcecfb;
+  color: #1f5f99;
+}
+
+/* request status: on the right side of the card */
+.badge.status {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+}
+
+.admin-note {
+  margin-top: 20px;
+}
+
+.badge.pending {
+  background: #fdf1d6;
+  color: #8a6100;
+}
+
+.badge.rejected {
+  background: #fbe0dd;
+  color: var(--red);
+}
+
+/* ===== Details pages (plant & my plant) ===== */
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.detail img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.info {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+}
+
+.info span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* one care log */
+.log {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.log p {
+  margin: 4px 0 0;
+}
+
+.log .actions {
+  margin: 0;
+}
+
+/* ===== Care calendar ===== */
+
+#calendar,
+#notes {
+  scroll-margin-top: 90px; /* so the sticky nav does not cover the title */
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* the activities: radio buttons that look like pills */
+.pill {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.pill input {
+  display: none; /* hide the circle, the whole pill is clickable */
+}
+
+.pill:has(input:checked) {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.calendar-wrap {
+  overflow-x: auto; /* scroll sideways on small screens */
+  margin: 20px 0 32px;
+}
+
+.calendar {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed; /* all day columns the same width */
+}
+
+.calendar th:first-child {
+  width: 90px; /* the "Week" column */
+}
+
+.calendar th,
+.calendar td {
+  border: 1px solid var(--border);
+  padding: 4px;
+  text-align: center;
+}
+
+.calendar th {
+  background: var(--sage);
+  color: var(--green-dark);
+  padding: 10px 6px;
+}
+
+/* every day is a button */
+.calendar td button {
+  width: 100%;
+  min-height: 64px;
+  padding: 6px;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.calendar td button:hover {
+  background: var(--sage);
+}
+
+.calendar td button.today {
+  outline: 2px solid var(--green);
+}
+
+.calendar td button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+
+.day-number {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ===== Forms ===== */
+.form-card {
+  max-width: 520px;
+  margin: 20px auto;
+}
+
+/* Django puts every field in a <div> (or <p> for form.as_p) */
+.form-card form div,
+.form-card form p {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--sage);
+  border-color: var(--green);
+}
+
+textarea {
+  min-height: 100px;
+}
+
+.helptext {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.errorlist,
+.error {
+  color: var(--red);
+  list-style: none;
+  padding: 0;
+  font-weight: 600;
+}
+
+/* ===== Phones ===== */
+@media (max-width: 700px) {
+  nav {
+    padding: 14px 20px;
+  }
+
+  .detail,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail img {
+    height: 280px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
 }
