@@ -10,6 +10,9 @@ You can find your plants in the plant list and add them to your own list. Then y
 
 If you can't find your plant in the list, you can ask the admin to add it.
 
+![plants](screenshots/plants.png)
+![clander](screenshots/clander.png)
+
 ## Technologies Used
 
 - Python
@@ -90,53 +93,55 @@ Then open http://127.0.0.1:8000 in the browser.
 
 ### Plant
 
-| Field             | Type   | Notes                                   |
+| Field             | Type   | Rules                                   |
 | ----------------- | ------ | --------------------------------------- |
 | `common_name`     | String | Required                                |
 | `scientific_name` | String | Required, unique                        |
-| `description`     | Text   | Optional                                |
+| `description`     | String | Optional                                |
 | `image`           | Image  | Optional                                |
 | `watering`        | String | Optional                                |
-| `sunlight`        | Text   | Optional                                |
+| `sunlight`        | String | Optional                                |
 | `care_level`      | String | Easy / Medium / Hard                    |
-| `origin`          | Text   | Optional                                |
+| `origin`          | String | Optional                                |
 | `category`        | String | Indoor / Outdoor / Flowers / Succulents |
 
 ### UserPlant
 
-| Field              | Type    | Notes                            |
-| ------------------ | ------- | -------------------------------- |
-| `user`             | FK      | The owner                        |
-| `plant`            | FK      | The plant from the list          |
-| `nickname`         | String  | Optional                         |
-| `date_added`       | Date    | Added automatically              |
-| `location`         | String  | Living Room, Bedroom, Kitchen... |
-| `health_status`    | String  | Healthy / Needs Attention / Sick |
-| `notes`            | Text    | Optional                         |
-| `water_every_days` | Integer | Optional                         |
+| Field              | Type   | Rules                            |
+| ------------------ | ------ | -------------------------------- |
+| `user`             | FK     | The owner                        |
+| `plant`            | FK     | The plant from the list          |
+| `nickname`         | String | Optional                         |
+| `date_added`       | Date   | Added automatically              |
+| `location`         | String | Living Room, Bedroom, Kitchen... |
+| `health_status`    | String | Healthy / Needs Attention / Sick |
+| `notes`            | String | Optional                         |
+| `water_every_days` | Number | Optional                         |
 
 ### CareLog
 
-| Field           | Type   | Notes                                        |
+| Field           | Type   | Rules                                        |
 | --------------- | ------ | -------------------------------------------- |
 | `user_plant`    | FK     | The plant this log belongs to                |
 | `activity_type` | String | Watering / Fertilizing / Pruning / Repotting |
 | `activity_date` | Date   | Today by default                             |
-| `notes`         | Text   | Optional                                     |
+| `notes`         | String | Optional                                     |
 
 ### PlantRequest
 
-| Field             | Type     | Notes                            |
-| ----------------- | -------- | -------------------------------- |
-| `user`            | FK       | Who sent the request             |
-| `common_name`     | String   | Required                         |
-| `scientific_name` | String   | Optional                         |
-| `status`          | String   | Pending / Approved / Rejected    |
-| `admin_note`      | Text     | Optional, written by the admin   |
-| `created_at`      | DateTime | Added automatically              |
-| `plant`           | FK       | The plant that was added, if any |
+| Field             | Type   | Rules                            |
+| ----------------- | ------ | -------------------------------- |
+| `user`            | FK     | Who sent the request             |
+| `common_name`     | String | Required                         |
+| `scientific_name` | String | Optional                         |
+| `status`          | String | Pending / Approved / Rejected    |
+| `admin_note`      | String | Optional, written by the admin   |
+| `created_at`      | Date   | Added automatically              |
+| `plant`           | FK     | The plant that was added, if any |
 
 ## Entity Relationships
+
+![ERD](screenshots/NabatatiERD.drawio.png)
 
 - One **User** has many **UserPlants**
 - One **Plant** can be in many **UserPlants**
