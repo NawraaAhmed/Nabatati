@@ -10,6 +10,9 @@ You can find your plants in the plant list and add them to your own list. Then y
 
 If you can't find your plant in the list, you can ask the admin to add it.
 
+![plants](screenshots/plants.png)
+![clander](screenshots/clander.png)
+
 ## Technologies Used
 
 - Python
@@ -90,7 +93,7 @@ Then open http://127.0.0.1:8000 in the browser.
 
 ### Plant
 
-| Field             | Type   | Notes                                   |
+| Field             | Type   | Rules                                   |
 | ----------------- | ------ | --------------------------------------- |
 | `common_name`     | String | Required                                |
 | `scientific_name` | String | Required, unique                        |
@@ -104,7 +107,7 @@ Then open http://127.0.0.1:8000 in the browser.
 
 ### UserPlant
 
-| Field              | Type    | Notes                            |
+| Field              | Type    | Rules                            |
 | ------------------ | ------- | -------------------------------- |
 | `user`             | FK      | The owner                        |
 | `plant`            | FK      | The plant from the list          |
@@ -117,7 +120,7 @@ Then open http://127.0.0.1:8000 in the browser.
 
 ### CareLog
 
-| Field           | Type   | Notes                                        |
+| Field           | Type   | Rules                                        |
 | --------------- | ------ | -------------------------------------------- |
 | `user_plant`    | FK     | The plant this log belongs to                |
 | `activity_type` | String | Watering / Fertilizing / Pruning / Repotting |
@@ -126,7 +129,7 @@ Then open http://127.0.0.1:8000 in the browser.
 
 ### PlantRequest
 
-| Field             | Type     | Notes                            |
+| Field             | Type     | Rules                            |
 | ----------------- | -------- | -------------------------------- |
 | `user`            | FK       | Who sent the request             |
 | `common_name`     | String   | Required                         |
@@ -137,6 +140,8 @@ Then open http://127.0.0.1:8000 in the browser.
 | `plant`           | FK       | The plant that was added, if any |
 
 ## Entity Relationships
+
+![ERD](screenshots/NabatatiERD.drawio.png)
 
 - One **User** has many **UserPlants**
 - One **Plant** can be in many **UserPlants**
