@@ -13,9 +13,6 @@ If you can't find your plant in the list, you can ask the admin to add it.
 ![plants](screenshots/plants.png)
 ![clander](screenshots/clander.png)
 
-![plants](screenshots/plants.png)
-![clander](screenshots/clander.png)
-
 ## Technologies Used
 
 - Python
@@ -96,18 +93,17 @@ Then open http://127.0.0.1:8000 in the browser.
 
 ### Plant
 
-| Field | Type | Rules |
-| Field | Type | Rules |
+| Field             | Type   | Rules                                   |
 | ----------------- | ------ | --------------------------------------- |
-| `common_name` | String | Required |
-| `scientific_name` | String | Required, unique |
-| `description` | String | Optional |
-| `image` | Image | Optional |
-| `watering` | String | Optional |
-| `sunlight` | String | Optional |
-| `care_level` | String | Easy / Medium / Hard |
-| `origin` | String | Optional |
-| `category` | String | Indoor / Outdoor / Flowers / Succulents |
+| `common_name`     | String | Required                                |
+| `scientific_name` | String | Required, unique                        |
+| `description`     | String | Optional                                |
+| `image`           | Image  | Optional                                |
+| `watering`        | String | Optional                                |
+| `sunlight`        | String | Optional                                |
+| `care_level`      | String | Easy / Medium / Hard                    |
+| `origin`          | String | Optional                                |
+| `category`        | String | Indoor / Outdoor / Flowers / Succulents |
 
 ### UserPlant
 
@@ -124,13 +120,12 @@ Then open http://127.0.0.1:8000 in the browser.
 
 ### CareLog
 
-| Field | Type | Rules |
-| Field | Type | Rules |
+| Field           | Type   | Rules                                        |
 | --------------- | ------ | -------------------------------------------- |
-| `user_plant` | FK | The plant this log belongs to |
+| `user_plant`    | FK     | The plant this log belongs to                |
 | `activity_type` | String | Watering / Fertilizing / Pruning / Repotting |
-| `activity_date` | Date | Today by default |
-| `notes` | String | Optional |
+| `activity_date` | Date   | Today by default                             |
+| `notes`         | String | Optional                                     |
 
 ### PlantRequest
 
@@ -145,8 +140,6 @@ Then open http://127.0.0.1:8000 in the browser.
 | `plant`           | FK     | The plant that was added, if any |
 
 ## Entity Relationships
-
-![ERD](screenshots/NabatatiERD.drawio.png)
 
 ![ERD](screenshots/NabatatiERD.drawio.png)
 
