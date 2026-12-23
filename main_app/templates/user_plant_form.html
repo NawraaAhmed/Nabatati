@@ -1,23 +1,21 @@
 {% extends 'base.html' %} {% block content %}
-{% if user_plant %}
-<h1>Edit {{ user_plant.nickname|default:plant.common_name }}</h1>
-{% else %}
-<h1>Add {{ plant.common_name }} to My Plants</h1>
-{% endif %}
+<section class="card form-card">
+  {% if user_plant %}
+  <h1>Edit {{ user_plant.nickname|default:plant.common_name }}</h1>
+  {% else %}
+  <h1>Add {{ plant.common_name }} to My Plants</h1>
+  {% endif %}
 
-<form method="post">
-  {% csrf_token %} {{ form }}
-  <button>{% if user_plant %}Save Changes{% else %}Add Plant{% endif %}</button>
-</form>
-
-{% if user_plant %}
-<form action="/my-plants/{{ user_plant.id }}/" method="get">
-  <button>Cancel</button>
-</form>
-{% else %}
-<form action="/plants/{{ plant.id }}/" method="get">
-  <button>Cancel</button>
-</form>
-{% endif %}
-
+  <form method="post">
+    {% csrf_token %} {{ form }}
+    <div class="actions">
+      <button>{% if user_plant %}Save Changes{% else %}Add Plant{% endif %}</button>
+      {% if user_plant %}
+      <a href="/my-plants/{{ user_plant.id }}/" class="btn btn-light">Cancel</a>
+      {% else %}
+      <a href="/plants/{{ plant.id }}/" class="btn btn-light">Cancel</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
 {% endblock content %}

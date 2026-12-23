@@ -1,7 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}Log in | Django Starter{% endblock %}
 {% block content %}
-<section class="card auth-card">
+<section class="card form-card">
     <h1>Log in</h1>
     <form method="post" action="/auth/login/">
         {% csrf_token %}

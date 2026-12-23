@@ -1,15 +1,12 @@
 {% extends 'base.html' %} {% block content %}
-<h1>Delete {{ user_plant.nickname|default:user_plant.plant.common_name }}?</h1>
+<section class="card form-card">
+  <h1>Delete {{ user_plant.nickname|default:user_plant.plant.common_name }}?</h1>
+  <p class="muted">Are you sure you want to remove this plant?</p>
 
-<p>Are you sure you want to remove this plant?</p>
-
-<form method="post">
-  {% csrf_token %}
-  <button>Yes, Delete</button>
-</form>
-
-<form action="/my-plants/{{ user_plant.id }}/" method="get">
-  <button>Cancel</button>
-</form>
-
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button class="btn-danger">Yes, Delete</button>
+    <a href="/my-plants/{{ user_plant.id }}/" class="btn btn-light">Cancel</a>
+  </form>
+</section>
 {% endblock content %}

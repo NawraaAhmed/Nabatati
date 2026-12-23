@@ -1,36 +1,42 @@
 {% extends 'base.html' %} {% block content %}
 <h1>My Plant Requests 📝</h1>
 
-<form action="/plant-requests/new/" method="get">
+<form action="/plant-requests/new/" method="get" class="actions">
   <button>Request a Plant</button>
 </form>
 
-{% for plant_request in plant_requests %}
-<div>
-  <h2>{{ plant_request.common_name }}</h2>
-  {% if plant_request.scientific_name %}
-  <p><em>{{ plant_request.scientific_name }}</em></p>
-  {% endif %}
-  <p>Status: {{ plant_request.get_status_display }}</p>
-  <p>Requested on: {{ plant_request.created_at|date }}</p>
+<div class="grid">
+  {% for plant_request in plant_requests %}
+  <div class="card">
+    <span class="badge status {{ plant_request.status|lower }}">{{ plant_request.get_status_display }}</span>
+    <h2>{{ plant_request.common_name }}</h2>
+    {% if plant_request.scientific_name %}
+    <p class="muted"><em>{{ plant_request.scientific_name }}</em></p>
+    {% endif %}
+    <p class="muted">Requested on: {{ plant_request.created_at|date }}</p>
 
-  {% if plant_request.admin_note %}
-  <p>Admin note: {{ plant_request.admin_note }}</p>
-  {% endif %}
+    {% if plant_request.admin_note %}
+    <p class="admin-note">Admin note: {{ plant_request.admin_note }}</p>
+    {% endif %}
 
-  {% if plant_request.status == 'Pending' %}
-  <form action="/plant-requests/{{ plant_request.id }}/edit/" method="get">
-    <button>Edit</button>
-  </form>
-  <form action="/plant-requests/{{ plant_request.id }}/delete/" method="post" data-confirm="Delete this request?">
-    {% csrf_token %}
-    <button>Delete</button>
-  </form>
-  {% elif plant_request.status == 'Approved' and plant_request.plant %}
-  <a href="/plants/{{ plant_request.plant.id }}/">See it in the catalog 🌱</a>
-  {% endif %}
+    {% if plant_request.status == 'Pending' %}
+    <div class="actions">
+      <form action="/plant-requests/{{ plant_request.id }}/edit/" method="get">
+        <button class="btn-light btn-small">Edit</button>
+      </form>
+      <form action="/plant-requests/{{ plant_request.id }}/delete/" method="post" data-confirm="Delete this request?">
+        {% csrf_token %}
+        <button class="btn-danger btn-small">Delete</button>
+      </form>
+    </div>
+    {% elif plant_request.status == 'Approved' and plant_request.plant %}
+    <div class="actions">
+      <a href="/plants/{{ plant_request.plant.id }}/" class="btn btn-light btn-small">See it in the catalog 🌱</a>
+    </div>
+    {% endif %}
+  </div>
+  {% empty %}
+  <p class="muted">You have no plant requests yet.</p>
+  {% endfor %}
 </div>
-<hr />
-{% empty %}
-<p>You have no plant requests yet.</p>
-{% endfor %} {% endblock content %}
+{% endblock content %}

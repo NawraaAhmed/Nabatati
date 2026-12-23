@@ -1,48 +1,51 @@
 {% extends 'base.html' %} {% block content %}
 <h1>Discover Plants 🌱</h1>
 
-<form action="/plants/" method="get">
+<form action="/plants/" method="get" class="search">
   {% if selected_category %}
   <input type="hidden" name="category" value="{{ selected_category }}" />
   {% endif %}
   <input type="search" name="search" value="{{ search }}" placeholder="Search plants..." />
-  <button>🔍</button>
+  <button>🔍︎</button>
 </form>
 
-<form action="/plants/" method="get">
+<form action="/plants/" method="get" class="pills">
   {% if search %}
   <input type="hidden" name="search" value="{{ search }}" />
   {% endif %}
-  <button>All</button>
+  <button {% if not selected_category %}class="active"{% endif %}>All</button>
   {% for value, label in categories %}
-  <button name="category" value="{{ value }}">{{ label }}</button>
+  <button name="category" value="{{ value }}" {% if value == selected_category %}class="active"{% endif %}>{{ label }}</button>
   {% endfor %}
 </form>
 
-{% if selected_category %}
-<h2>{{ selected_category }} Plants</h2>
-{% endif %}
-
-{% for plant in plants %}
-<div>
-  {% if plant.image %}
-  <img src="{{ plant.image.url }}" alt="{{ plant.common_name }}" width="200" />
+<div class="grid">
+  {% for plant in plants %}
+  <div class="card">
+    <div class="card-image">
+      {% if plant.image %}
+      <img src="{{ plant.image.url }}" alt="{{ plant.common_name }}" />
+      {% endif %}
+      <span class="badge {{ plant.category|lower }}">{{ plant.category }}</span>
+    </div>
+    <h2>{{ plant.common_name }}</h2>
+    <a href="/plants/{{ plant.id }}/" class="btn btn-light btn-small">See Details</a>
+  </div>
+  {% empty %}
+  {% if search %}
+  <p class="muted">No plants match "{{ search }}".</p>
+  {% else %}
+  <p class="muted">No plants available.</p>
   {% endif %}
-
-  <h2>{{ plant.common_name }}</h2>
-  <a href="/plants/{{ plant.id }}/">See Details</a>
+  {% endfor %}
 </div>
-<hr />
-{% empty %}
-{% if search %}
-<p>No plants match "{{ search }}".</p>
-{% else %}
-<p>No plants available.</p>
-{% endif %}
-{% endfor %}
 
 {% if not user.is_staff %}
-<p>Can't find the plant you're looking for?</p>
-<a href="/plant-requests/new/">Request a Plant</a>
+<div class="card hero">
+  <h2>Can't find the plant you're looking for?</h2>
+  <div class="actions">
+    <a href="/plant-requests/new/" class="btn">Request a Plant</a>
+  </div>
+</div>
 {% endif %}
- {% endblock content%}
+{% endblock content %}

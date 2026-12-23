@@ -1,109 +1,148 @@
 {% extends 'base.html' %} {% block content %}
-<h1>{{ user_plant.nickname|default:user_plant.plant.common_name }}</h1>
+<a href="/my-plants/" class="back">← Back to My Plants</a>
 
-{% if user_plant.plant.image %}
-<img
-  src="{{ user_plant.plant.image.url }}"
-  alt="{{ user_plant.plant.common_name }}"
-  width="300"
-/>
-{% endif %}
-
-<p>
-  Plant:
-  <a href="/plants/{{ user_plant.plant.id }}/"
-    >{{ user_plant.plant.common_name }}</a
-  >
-</p>
-{% if user_plant.location %}
-<p>Location: {{ user_plant.location }}</p>
-{% endif %}
-<p>Health: {{ user_plant.get_health_status_display }}</p>
-{% with days=user_plant.days_since_watered %}
-<p>
-  💧 Last watered:
-  {% if days is None %}not yet
-  {% elif days == 0 %}today
-  {% elif days == 1 %}yesterday
-  {% else %}{{ days }} days ago
+<div class="detail">
+  {% if user_plant.plant.image %}
+  <img src="{{ user_plant.plant.image.url }}" alt="{{ user_plant.plant.common_name }}" />
   {% endif %}
-</p>
-{% endwith %}
-{% with days_left=user_plant.days_until_watering %}
-{% if days_left is not None %}
-{% if days_left <= 0 %}
-<p><strong>💧 Needs water today!</strong></p>
-{% elif days_left == 1 %}
-<p>Next watering tomorrow</p>
-{% else %}
-<p>Next watering in {{ days_left }} days</p>
-{% endif %}
-{% endif %}
-{% endwith %}
-<p>Added on: {{ user_plant.date_added }}</p>
-{% if user_plant.notes %}
-<p>Notes: {{ user_plant.notes }}</p>
-{% endif %}
 
-<div class="actions">
-  <form action="/my-plants/{{ user_plant.id }}/edit/" method="get">
-    <button>Edit Plant</button>
-  </form>
-  <form action="/my-plants/{{ user_plant.id }}/delete/" method="post" data-confirm="Delete {{ user_plant.nickname|default:user_plant.plant.common_name }}?" data-confirm-text="This plant and its care history will be removed.">
-    {% csrf_token %}
-    <button>Delete Plant</button>
-  </form>
+  <div>
+    <h1>{{ user_plant.nickname|default:user_plant.plant.common_name }}</h1>
+    <p class="muted">
+      Plant: <a href="/plants/{{ user_plant.plant.id }}/">{{ user_plant.plant.common_name }}</a>
+    </p>
+
+    {% with days_left=user_plant.days_until_watering %}
+    {% if days_left is not None and days_left <= 0 %}
+    <p><span class="badge water">💧 Needs water today!</span></p>
+    {% endif %}
+    {% endwith %}
+
+    <div class="info-grid">
+      <div class="info"><span>Health</span>{{ user_plant.get_health_status_display }}</div>
+      <div class="info"><span>Location</span>{{ user_plant.location|default:"—" }}</div>
+      {% with days=user_plant.days_since_watered %}
+      <div class="info">
+        <span>Last watered</span>
+        {% if days is None %}not yet
+        {% elif days == 0 %}today
+        {% elif days == 1 %}yesterday
+        {% else %}{{ days }} days ago
+        {% endif %}
+      </div>
+      {% endwith %}
+      {% with days_left=user_plant.days_until_watering %}
+      <div class="info">
+        <span>Next watering</span>
+        {% if days_left is None %}—
+        {% elif days_left <= 0 %}today
+        {% elif days_left == 1 %}tomorrow
+        {% else %}in {{ days_left }} days
+        {% endif %}
+      </div>
+      {% endwith %}
+    </div>
+
+    <p class="muted">Added on: {{ user_plant.date_added }}</p>
+    {% if user_plant.notes %}
+    <p>Notes: {{ user_plant.notes }}</p>
+    {% endif %}
+
+    <div class="actions">
+      <form action="/my-plants/{{ user_plant.id }}/edit/" method="get">
+        <button class="btn-light">Edit Plant</button>
+      </form>
+      <form action="/my-plants/{{ user_plant.id }}/delete/" method="post" data-confirm="Delete {{ user_plant.nickname|default:user_plant.plant.common_name }}?" data-confirm-text="This plant and its care history will be removed.">
+        {% csrf_token %}
+        <button class="btn-danger">Delete Plant</button>
+      </form>
+    </div>
+  </div>
 </div>
 
-<h2>Care Tips 🌿</h2>
-{% if user_plant.plant.watering %}
-<p>💧 Watering: {{ user_plant.plant.watering }}</p>
-{% endif %} {% if user_plant.plant.sunlight %}
-<p>☀️ Sunlight: {{ user_plant.plant.sunlight }}</p>
-{% endif %} {% if user_plant.plant.care_level %}
-<p>Care Level: {{ user_plant.plant.care_level }}</p>
-{% endif %}
+<div class="card">
+  <h2>Care Tips 🌿</h2>
+  <div class="info-grid">
+    <div class="info"><span>💧 Watering</span>{{ user_plant.plant.watering|default:"—" }}</div>
+    <div class="info"><span>☀️ Sunlight</span>{{ user_plant.plant.sunlight|default:"—" }}</div>
+  </div>
+</div>
 
-<h2>Care Logs</h2>
+<div class="card" id="calendar">
+  <h2>Care Calendar 📅</h2>
 
-<p>Quick log for today:</p>
-<div class="actions">
-  {% for value, label in activity_choices %}
-  <form action="/my-plants/{{ user_plant.id }}/care-logs/add/" method="post">
+  <div class="calendar-header">
+    <a href="?month={{ prev_month|date:'Y-m' }}#calendar" class="btn btn-light btn-small">←</a>
+    <strong>{{ first_day|date:"F Y" }}</strong>
+    <a href="?month={{ next_month|date:'Y-m' }}#calendar" class="btn btn-light btn-small">→</a>
+  </div>
+  <p class="muted">Choose an activity, then click a day to log it. Click it again to remove it.</p>
+
+  <!-- one form: the chosen activity + the clicked day are sent together -->
+  <form action="/my-plants/{{ user_plant.id }}/calendar/" method="post">
     {% csrf_token %}
-    <input type="hidden" name="activity_type" value="{{ value }}" />
-    <input type="hidden" name="activity_date" value="{% now 'Y-m-d' %}" />
-    <button>{{ label }}</button>
+    <div class="pills">
+      {% for value, label in activity_choices %}
+      <label class="pill">
+        <input type="radio" name="activity_type" value="{{ value }}" {% if forloop.first %}checked{% endif %} />
+        {{ label }}
+      </label>
+      {% endfor %}
+    </div>
+
+    <div class="calendar-wrap">
+      <table class="calendar">
+        <tr>
+          <th>Week</th>
+          <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+        </tr>
+        {% for week in weeks %}
+        <tr>
+          <th>Week {{ forloop.counter }}</th>
+          {% for day in week %}
+          <td>
+            {% if day %}
+            <button name="activity_date" value="{{ day.date|date:'Y-m-d' }}"
+              class="{% if day.date == today %}today{% endif %}"
+              {% if day.date > today %}disabled{% endif %}>
+              <span class="day-number">{{ day.date.day }}</span>
+              {% for icon in day.icons %}{{ icon }}{% endfor %}
+            </button>
+            {% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
   </form>
+
+  <h2 id="notes">Care Notes 📝</h2>
+  <div class="actions">
+    <form action="/my-plants/{{ user_plant.id }}/care-logs/add/" method="get">
+      <button>Add a Note</button>
+    </form>
+  </div>
+
+  {% for care_log in notes_logs %}
+  <div class="log">
+    <div>
+      <strong>{{ care_log.get_activity_type_display }}</strong>
+      <span class="muted"> · {{ care_log.activity_date|date:"M j, Y" }}</span>
+      <p>{{ care_log.notes }}</p>
+    </div>
+    <div class="actions">
+      <form action="/care-logs/{{ care_log.id }}/edit/" method="get">
+        <button class="btn-light btn-small">Edit</button>
+      </form>
+      <form action="/care-logs/{{ care_log.id }}/delete/" method="post" data-confirm="Delete this care log?">
+        {% csrf_token %}
+        <button class="btn-danger btn-small">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+  <p class="muted">No notes yet.</p>
   {% endfor %}
 </div>
-
-<form action="/my-plants/{{ user_plant.id }}/care-logs/add/" method="get">
-  <button>Add Care Log with Notes</button>
-</form>
-
-{% for care_log in user_plant.care_logs.all %}
-<div>
-  <p>
-    {{ care_log.get_activity_type_display }} -
-    {{ care_log.activity_date|date:"M j, Y" }}
-  </p>
-  {% if care_log.notes %}
-  <p>{{ care_log.notes }}</p>
-  {% endif %}
-
-  <form action="/care-logs/{{ care_log.id }}/edit/" method="get">
-    <button>Edit</button>
-  </form>
-  <form action="/care-logs/{{ care_log.id }}/delete/" method="post" data-confirm="Delete this care log?">
-    {% csrf_token %}
-    <button>Delete</button>
-  </form>
-</div>
-<hr />
-{% empty %}
-<p>🌱 Your plant hasn't been cared for yet. Give it some water!</p>
-{% endfor %}
-
-<a href="/my-plants/">Back to My Plants</a>
 {% endblock content %}

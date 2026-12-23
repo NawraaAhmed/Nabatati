@@ -1,28 +1,29 @@
 {% extends 'base.html' %} {% block content %}
+<a href="/plants/" class="back">← Back to Plants</a>
 
-<h1>{{ plant.common_name }}</h1>
-<p><em>{{ plant.scientific_name }}</em></p>
+<div class="detail">
+  {% if plant.image %}
+  <img src="{{ plant.image.url }}" alt="{{ plant.common_name }}" />
+  {% endif %}
 
-{% if plant.image %}
-<img src="{{ plant.image.url }}" alt="{{ plant.common_name }}" width="300" />
-{% endif %}
+  <div>
+    <span class="badge {{ plant.category|lower }}">{{ plant.category }}</span>
+    <h1>{{ plant.common_name }}</h1>
+    <p class="muted"><em>{{ plant.scientific_name }}</em></p>
+    <p>{{ plant.description }}</p>
 
-<p>{{ plant.description }}</p>
+    <div class="info-grid">
+      <div class="info"><span>Origin</span>{{ plant.origin|default:"—" }}</div>
+      <div class="info"><span>Care Level</span>{{ plant.care_level|default:"—" }}</div>
+      <div class="info"><span>💧 Watering</span>{{ plant.watering|default:"—" }}</div>
+      <div class="info"><span>☀️ Sunlight</span>{{ plant.sunlight|default:"—" }}</div>
+    </div>
 
-<h2>Plant Info</h2>
-<p>Category: {{ plant.category }}</p>
-<p>Origin: {{ plant.origin }}</p>
-
-<h2>Care</h2>
-<p>Care Level: {{ plant.care_level }}</p>
-<p>Watering: {{ plant.watering }}</p>
-<p>Sunlight: {{ plant.sunlight }}</p>
-
-{% if user.is_authenticated and not user.is_staff %}
-<form action="/plants/{{ plant.id }}/add/" method="get">
-  <button>Add to My Plants</button>
-</form>
-{% endif %}
-
-<a href="/plants/">Back to Plants</a>
+    {% if user.is_authenticated and not user.is_staff %}
+    <form action="/plants/{{ plant.id }}/add/" method="get">
+      <button>Add to My Plants</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
 {% endblock content %}

@@ -1,58 +1,64 @@
 {% extends 'base.html' %} {% block content %}
 <h1>My Plants 🪴</h1>
 
-<form action="/my-plants/" method="get">
+<form action="/my-plants/" method="get" class="search">
   <input type="search" name="search" value="{{ search }}" placeholder="Search my plants..." />
-  <button>🔍</button>
+  <button>🔍︎</button>
 </form>
 
-{% for user_plant in user_plants %}
-<div>
-  {% if user_plant.plant.image %}
-  <img
-    src="{{ user_plant.plant.image.url }}"
-    alt="{{ user_plant.plant.common_name }}"
-    width="200"
-  />
-  {% endif %} {% if user_plant.nickname %}
-  <h2>{{ user_plant.nickname }}</h2>
-  {% else %}
-  <h2>{{ user_plant.plant.common_name }}</h2>
-  {% endif %}
+<div class="grid">
+  {% for user_plant in user_plants %}
+  <div class="card">
+    <div class="card-image">
+      {% if user_plant.plant.image %}
+      <img src="{{ user_plant.plant.image.url }}" alt="{{ user_plant.plant.common_name }}" />
+      {% endif %}
+      {% if user_plant.location %}
+      <span class="badge location">{{ user_plant.get_location_display }}</span>
+      {% endif %}
+    </div>
+    <h2>{{ user_plant.nickname|default:user_plant.plant.common_name }}</h2>
 
-  {% with days=user_plant.days_since_watered %}
-  <p>
-    💧 Last watered:
-    {% if days is None %}not yet
-    {% elif days == 0 %}today
-    {% elif days == 1 %}yesterday
-    {% else %}{{ days }} days ago
+    {% with days=user_plant.days_since_watered %}
+    <p>
+      Last watered:
+      {% if days is None %}not yet
+      {% elif days == 0 %}today
+      {% elif days == 1 %}yesterday
+      {% else %}{{ days }} days ago
+      {% endif %}
+    </p>
+    {% endwith %}
+
+    {% with days_left=user_plant.days_until_watering %}
+    {% if days_left is not None %}
+    {% if days_left <= 0 %}
+    <p><span class="badge water">💧 Needs water today!</span></p>
+    {% elif days_left == 1 %}
+    <p class="muted">Next watering tomorrow</p>
+    {% else %}
+    <p class="muted">Next watering in {{ days_left }} days</p>
     {% endif %}
-  </p>
-  {% endwith %}
-  {% with days_left=user_plant.days_until_watering %}
-  {% if days_left is not None %}
-  {% if days_left <= 0 %}
-  <p><strong>💧 Needs water today!</strong></p>
-  {% elif days_left == 1 %}
-  <p>Next watering tomorrow</p>
-  {% else %}
-  <p>Next watering in {{ days_left }} days</p>
-  {% endif %}
-  {% endif %}
-  {% endwith %}
-  <p>Added on: {{ user_plant.date_added }}</p>
+    {% endif %}
+    {% endwith %}
 
-  <form action="/my-plants/{{ user_plant.id }}/" method="get">
-    <button>View Plant</button>
-  </form>
+    <p class="muted">Added on: {{ user_plant.date_added }}</p>
+
+    <div class="actions">
+      <form action="/my-plants/{{ user_plant.id }}/" method="get">
+        <button class="btn-light btn-small">View Plant</button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+  {% if search %}
+  <p class="muted">No plants match "{{ search }}".</p>
+  {% else %}
+  <div>
+    <p class="muted">You have no plants yet.</p>
+    <a href="/plants/" class="btn">Browse Plants</a>
+  </div>
+  {% endif %}
+  {% endfor %}
 </div>
-<hr />
-{% empty %}
-{% if search %}
-<p>No plants match "{{ search }}".</p>
-{% else %}
-<p>You have no plants yet.</p>
-<a href="/plants/">Browse Plants</a>
-{% endif %}
-{% endfor %} {% endblock content %}
+{% endblock content %}

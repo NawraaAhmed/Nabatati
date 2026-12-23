@@ -1,33 +1,57 @@
-{% extends 'base.html' %} {% block content %} {% if user.is_staff %}
-<h1>Welcome {{ user.username }}! 🛠️</h1>
-{% if pending_requests_count > 0 %}
-<p>📝 {{ pending_requests_count }} plant request{{ pending_requests_count|pluralize }} waiting for review</p>
-<a href="/admin/main_app/plantrequest/?status__exact=Pending">Review Requests</a>
-{% else %}
-<p>No pending plant requests 🌿</p>
-{% endif %}
-<a href="/admin/main_app/plant/add/">Add a Plant to the Catalog</a>
-{% elif user.is_authenticated %}
-<h1>Welcome {{ user.username }}!</h1>
-{% if plants_count == 0 %}
-<p>You have no plants yet. Let's add your first one! 🌱</p>
-<a href="/plants">Browse Plants</a>
-{% else %}
-<p>You have {{ plants_count }} plant{{ plants_count|pluralize }} 🪴</p>
-{% if needs_water_count > 0 %}
-<p>
-  💧 {{ needs_water_count }} need{{ needs_water_count|pluralize:"s," }} water
-  today
-</p>
-{% else %}
-<p>No plants need water today 🌿</p>
-{% endif %}
-<form action="/my-plants/" method="get">
-  <button>Go to My Plants</button>
-</form>
-<a href="/plants">Browse Plants</a>
-{% endif %} {% else %}
-<h1>Welcome to Nabatati 🌱</h1>
-<p>Discover plants and care for them with ease</p>
-<a href="/plants">Browse Plants</a>
-{% endif %} {% endblock %}
+{% extends 'base.html' %} {% block content %}
+<section class="hero">
+  {% if user.is_staff %}
+  <h1>Welcome {{ user.username }}! 🛠️</h1>
+  {% if pending_requests_count > 0 %}
+  <p>📝 {{ pending_requests_count }} plant request{{ pending_requests_count|pluralize }} waiting for review</p>
+  {% else %}
+  <p class="muted">No pending plant requests 🌿</p>
+  {% endif %}
+  <div class="actions">
+    {% if pending_requests_count > 0 %}
+    <a href="/admin/main_app/plantrequest/?status__exact=Pending" class="btn">Review Requests</a>
+    {% endif %}
+    <a href="/admin/main_app/plant/add/" class="btn btn-light">Add a Plant to the Catalog</a>
+  </div>
+
+  {% elif user.is_authenticated %}
+  <h1>Welcome {{ user.username }}!</h1>
+  {% if plants_count == 0 %}
+  <p>You have no plants yet. Let's add your first one! 🌱</p>
+  <div class="actions">
+    <a href="/plants/" class="btn">Browse Plants</a>
+  </div>
+  {% else %}
+  <div class="stats">
+    <div class="card">
+      <span class="stat-number">{{ plants_count }}</span>
+      plant{{ plants_count|pluralize }} 🪴
+    </div>
+    <div class="card">
+      {% if needs_water_count > 0 %}
+      <span class="stat-number">{{ needs_water_count }}</span>
+      need{{ needs_water_count|pluralize:"s," }} water today 💧
+      {% else %}
+      <span class="stat-number">🌿</span>
+      No plants need water today
+      {% endif %}
+    </div>
+  </div>
+  <div class="actions">
+    <form action="/my-plants/" method="get">
+      <button>Go to My Plants</button>
+    </form>
+    <a href="/plants/" class="btn btn-light">Browse Plants</a>
+  </div>
+  {% endif %}
+
+  {% else %}
+  <h1>Welcome to Nabatati 🌱</h1>
+  <p class="muted">Discover plants and care for them with ease</p>
+  <div class="actions">
+    <a href="/plants/" class="btn">Browse Plants</a>
+    <a href="/signup" class="btn btn-light">Create an Account</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

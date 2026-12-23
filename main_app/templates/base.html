@@ -5,6 +5,8 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Nabatati</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
         <link rel="stylesheet" href="{% static "css/global.css" %}">
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script src="{% static "js/alerts.js" %}" defer></script>
@@ -12,7 +14,8 @@
     </head>
     <body>
         <nav>
-            <a href="/">Homepage</a>
+            <a href="/" class="logo">🌱 Nabatati</a>
+            <div class="nav-links">
             <a href="/plants/">Plants</a>
             {% if user.is_authenticated%}
                 {% if user.is_staff %}
@@ -28,8 +31,9 @@
 
             {% else %}
                 <a href="/auth/login">Login</a>
-                <a href="/signup">Signup</a>
+                <a href="/signup" class="btn">Signup</a>
             {% endif %}
+            </div>
         </nav>
         {% if messages %}
         <ul id="messages" hidden>

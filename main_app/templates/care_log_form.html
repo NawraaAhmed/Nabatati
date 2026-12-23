@@ -1,20 +1,17 @@
 {% extends 'base.html' %} {% block content %}
-{% if form.instance.id %}
-<h1>Edit Care Log</h1>
-{% else %}
-<h1>Add Care Log for {{ user_plant.nickname|default:user_plant.plant.common_name }}</h1>
-{% endif %}
-
-<form method="post">
-  {% csrf_token %} {{ form }}
+<section class="card form-card">
   {% if form.instance.id %}
-  <button>Save Changes</button>
+  <h1>Edit Care Log</h1>
   {% else %}
-  <button>Add Care Log</button>
+  <h1>Add Care Log for {{ user_plant.nickname|default:user_plant.plant.common_name }}</h1>
   {% endif %}
-</form>
 
-<form action="/my-plants/{{ user_plant.id }}/" method="get">
-  <button>Cancel</button>
-</form>
+  <form method="post">
+    {% csrf_token %} {{ form }}
+    <div class="actions">
+      <button>{% if form.instance.id %}Save Changes{% else %}Add Care Log{% endif %}</button>
+      <a href="/my-plants/{{ user_plant.id }}/#notes" class="btn btn-light">Cancel</a>
+    </div>
+  </form>
+</section>
 {% endblock content %}
