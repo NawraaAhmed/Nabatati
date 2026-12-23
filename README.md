@@ -1,4 +1,6 @@
-# Nabatati 🌿
+<p align="center">
+  <img src="main_app/static/images/logo.png" alt="Nabatati logo" width="250">
+</p>
 
 ## About the Project
 
@@ -11,7 +13,10 @@ You can find your plants in the plant list and add them to your own list. Then y
 If you can't find your plant in the list, you can ask the admin to add it.
 
 ![plants](screenshots/plants.png)
-![clander](screenshots/clander.png)
+*Browse plants, search by name and filter by category.*
+
+![calendar](screenshots/clander.png)
+*Care calendar: pick an activity and click a day to log it.*
 
 ## Technologies Used
 

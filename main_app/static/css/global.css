@@ -74,6 +74,11 @@ nav {
   text-decoration: none;
 }
 
+.logo img {
+  height: 48px;
+  display: block;
+}
+
 .nav-links {
   display: flex;
   align-items: center;

@@ -14,8 +14,9 @@
     </head>
     <body>
         <nav>
-            <a href="/" class="logo">🌱 Nabatati</a>
+            <a href="/" class="logo"><img src="{% static "images/logo.png" %}" alt="Nabatati" style="height: 48px; width: auto; transform: scale(1.5); transform-origin: left center;"></a>
             <div class="nav-links">
+            <a href="/">Home</a>
             <a href="/plants/">Plants</a>
             {% if user.is_authenticated%}
                 {% if user.is_staff %}
