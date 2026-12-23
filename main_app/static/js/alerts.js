@@ -25,8 +25,8 @@ document.querySelectorAll("form[data-confirm]").forEach((form) => {
       text: form.dataset.confirmText ?? "You won't be able to undo this!",
       icon: form.dataset.confirmIcon || "warning",
       showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#6c757d",
+      confirmButtonColor: "#c0392b",
+      cancelButtonColor: "#6b766f",
       confirmButtonText: form.dataset.confirmButton || "Yes, delete it",
     }).then((result) => {
       if (result.isConfirmed) {
